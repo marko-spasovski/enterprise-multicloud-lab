@@ -156,25 +156,25 @@ export const ACTIVE_PROJECT = {
   id: 'enterprise-multicloud-lab',
   title: 'Enterprise Multi-Cloud Lab (corp.slolearn.com)',
   subtitle: 'Active Hands-On Build · GCP + Azure + AWS · Manually Built & Publicly Documented',
-  badge: 'Active Build · Day 10 / Layer 2',
+  badge: 'Active Build · Day 11 / Layer 2 + WireGuard',
   summary:
-    'A production-style corporate infrastructure environment spanning GCP, Azure, and AWS — built manually from bare hypervisors and 802.1Q VLANs through Default-Deny OPNsense firewalls, dual-DC Active Directory, Internal PKI (AD CS + LDAPS :636), DFS/ABE/FSRM File Server, and upcoming Linux/SIEM layers.',
+    'A production-style corporate infrastructure environment spanning GCP, Azure, and AWS — built manually from bare hypervisors and 802.1Q VLANs through Default-Deny OPNsense firewalls, encrypted Inter-Cloud WireGuard S2S Mesh, dual-DC Active Directory, Internal PKI (AD CS + LDAPS :636), DFS/ABE/FSRM File Server, and domain-joined client01.',
   bullets: [
     {
-      lead: 'Zero-overlap multi-cloud networking:',
-      text: 'Designed a 10.10.0.0/16 supernet with /26 VLSM subnetting across 3 clouds, 5 segmented VLANs, and Default-Deny OPNsense 26.7 firewalls with DHCRelay.',
+      lead: 'Zero-overlap multi-cloud networking & WireGuard S2S:',
+      text: 'Designed a 10.10.0.0/16 supernet with /26 VLSM subnetting across 3 clouds, Default-Deny OPNsense 26.7 firewalls with DHCRelay, and a live 10.99.0.0/24 WireGuard Hub-and-Spoke mesh linking GCP, Azure & debian-sysadmin.',
     },
     {
       lead: 'Nested hypervisors across 3 clouds:',
       text: 'Provisioned hosts on GCP (Proxmox VE), Azure (Windows Server 2025 Hyper-V), and AWS (Proxmox VE) with strict credit-saving shutdown habits.',
     },
     {
-      lead: 'Redundant Windows Core, PKI & File Services:',
-      text: 'Deployed dc01 + dc02 (AD DS, DNS, 50/50 DHCP Failover), ca01 (AD CS Enterprise Root CA + LDAPS :636 + Multi-SAN template), and fs01 (SMB/AGDLP, DFS, ABE, FSRM, VSS).',
+      lead: 'Redundant Windows Core, PKI, Files & Workstation:',
+      text: 'Deployed dc01 + dc02 (AD DS, DNS, 50/50 DHCP Failover), ca01 (AD CS Enterprise Root CA + LDAPS :636), fs01 (SMB/AGDLP, DFS, ABE, FSRM, VSS), and client01 (GPO drive map & ABE verified).',
     },
     {
       lead: 'Public step-by-step documentation:',
-      text: 'Logged every command, break-test, and real debugging incident (AD Replication 58/1722/1908, AD CS 0x80072082, OPNsense pf reload & WAN catch, DFS ABE UAC token) so anyone can follow along.',
+      text: 'Logged every command, break-test, and real debugging incident (DHCP Failover option replication, AD Replication 58/1722/1908/8524, AD CS 0x80072082, OPNsense pf reload & WAN catch, DFS ABE UAC token) so anyone can follow along.',
     },
   ],
   tech: [

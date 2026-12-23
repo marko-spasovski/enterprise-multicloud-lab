@@ -148,9 +148,9 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Built VLAN 30 Workstations scope on Windows DHCP with 50/50 failover and enabled OPNsense DHCRelay on fw02 OPT3.',
   },
   {
-    id: 24, layer: 'Layer 1', section: 'Virtual Switching, Routing & Firewall', core: false, completed: false,
+    id: 24, layer: 'Layer 1', section: 'Virtual Switching, Routing & Firewall', core: false, completed: true, completedRef: 'Day 11',
     title: 'VPN (WireGuard, IPsec Site-to-Site, OpenVPN, Tailscale)',
-    detail: 'Scheduled next: WireGuard S2S Mesh (10.99.0.0/24) linking fw01 ↔ fw02 ↔ fw03 ↔ debian-sysadmin.',
+    detail: 'Deployed Hub-and-Spoke WireGuard S2S Mesh (10.99.0.0/24, MTU 1380) linking GCP fw01 ↔ Azure fw02 ↔ debian-sysadmin with verified cross-cloud LDAPS :636 & private RDP.',
   },
   {
     id: 25, layer: 'Layer 1', section: 'Virtual Switching, Routing & Firewall', core: false, completed: false,
@@ -195,9 +195,9 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Built Corp OU hierarchy + Global (GG-IT/HR/Security) nested into Domain Local (DL-Share-*-RW) groups.',
   },
   {
-    id: 33, layer: 'Layer 2', section: 'Active Directory, DNS & DHCP', core: true, completed: false,
+    id: 33, layer: 'Layer 2', section: 'Active Directory, DNS & DHCP', core: true, completed: true, completedRef: 'Day 11',
     title: 'GPO (Group Policy Object), SYSVOL & NETLOGON',
-    detail: 'Push security baselines, mapped DFS drives, and ca01 Root CA trust to client01; debug with gpresult /r.',
+    detail: 'Created GPO-User-Map-CorpShares linked to Corp -> Users auto-mapping S: -> \\\\corp.slolearn.com\\Shares on client01 with multi-user ABE verified.',
   },
   {
     id: 34, layer: 'Layer 2', section: 'Active Directory, DNS & DHCP', core: true, completed: false,

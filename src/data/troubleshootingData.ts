@@ -18,6 +18,35 @@ export interface TroubleshootingCase {
 
 export const TROUBLESHOOTING_CASES: TroubleshootingCase[] = [
   {
+    id: 'dhcp-failover-missing-gateway-and-repadmin-ade-vs-adep',
+    day: 11,
+    daySlug: 'day-11',
+    date: '2026-12-24',
+    cloud: 'Azure',
+    severity: 'High',
+    category: 'Active Directory',
+    title: 'Windows DHCP Failover Missing 003 Router (Replicate Scope) & repadmin /Ade vs. /AdeP Direction Trap',
+    symptom:
+      'On cold boot, dc01 remained stuck at 1/5 replication failure (8524 DNS lookup failure from Source DSA DC02) even after running repadmin /syncall /AdeP. Next, client01 automatically received 10.10.30.100/24 via fw02 DHCRelay, yet failed nslookup, LDAP :389, LDAPS :636, SMB :445, and ping 1.1.1.1.',
+    rootCause:
+      '(1) In repadmin /syncall, /P switches the operation from pull to push rather than doing both—leaving dc01\'s inbound failure cached. (2) Inspecting ipconfig /all on client01 revealed a missing Default Gateway: Windows DHCP Failover replicates active leases automatically, NOT Scope Options (003 Router, 006 DNS) until manually replicated.',
+    resolution:
+      'Ran both pull (repadmin /syncall /Ade) and push (/AdeP) to converge both DCs to 0/5. Added/verified 003 Router (10.10.30.1) on dc01\'s VLAN30 scope, clicked Replicate Scope to push options to dc02, and ran ipconfig /release && /renew on client01—immediately passing DNS, AD ports, SMB, and internet NAT.',
+    takeaway:
+      'Always pair /Ade (pull) with /AdeP (push) to clear bidirectional AD replication history—and always run Replicate Scope in Windows DHCP Failover after modifying Scope Options.',
+    diagnosticSnippet: `# 1. Clear both inbound (pull) and outbound (push) AD replication on dc01:
+repadmin /syncall /Ade
+repadmin /syncall /AdeP
+repadmin /replsummary   # 0 / 5 on both DC01 & DC02!
+
+# 2. On client01 after setting 003 Router (10.10.30.1) + Replicate Scope on dc01:
+ipconfig /release && ipconfig /renew
+Test-NetConnection -ComputerName 10.10.10.10 -Port 636   # TcpTestSucceeded : True
+Test-NetConnection -ComputerName 10.10.20.66 -Port 445   # TcpTestSucceeded : True`,
+    snippetLang: 'powershell',
+    tags: ['DHCP Failover', 'Option 003', 'repadmin', 'Error 8524', 'client01'],
+  },
+  {
     id: 'adcs-0x80072082-sconfig-83-and-ps-tokenizer',
     day: 10,
     daySlug: 'day-10',
