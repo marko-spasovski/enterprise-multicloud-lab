@@ -48,7 +48,7 @@ export default function TroubleshootingList() {
               onClick={() => setCategory(cat)}
               className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 font-mono text-xs font-medium transition-colors cursor-pointer ${
                 category === cat
-                  ? 'bg-orange-700 text-white dark:bg-orange-700/85 dark:text-orange-50'
+                  ? 'bg-orange-500 text-white shadow-sm shadow-orange-500/20 dark:bg-orange-500 dark:text-white'
                   : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
               }`}
             >
@@ -56,7 +56,7 @@ export default function TroubleshootingList() {
               <span
                 className={`rounded px-1.5 py-0.5 text-[10px] ${
                   category === cat
-                    ? 'bg-white/20 text-white dark:bg-slate-950/20 dark:text-slate-950'
+                    ? 'bg-white/20 text-white dark:bg-white/20 dark:text-white'
                     : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                 }`}
               >
@@ -78,7 +78,7 @@ export default function TroubleshootingList() {
             {/* Card Header */}
             <div className="flex flex-col justify-between gap-3 border-b border-slate-200 bg-slate-50/80 px-5 py-4 sm:flex-row sm:items-center sm:px-6 dark:border-slate-800/80 dark:bg-[#0e1626]">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                <span className="rounded-md bg-orange-600/10 px-2 py-0.5 font-semibold text-orange-700 dark:text-orange-200/90">
+                <span className="rounded-md bg-orange-500/12 px-2 py-0.5 font-semibold text-orange-600 dark:text-orange-400">
                   {t.dayLabel(c.day)} · {c.date}
                 </span>
                 <span className="rounded-md bg-slate-200/70 px-2 py-0.5 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
@@ -136,7 +136,7 @@ export default function TroubleshootingList() {
                 </div>
 
                 <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#080d17]">
-                  <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-orange-600 dark:text-orange-200/90/90">
+                  <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-orange-600 dark:text-orange-400">
                     {t.verifiedFixLabel}
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
@@ -176,9 +176,9 @@ export default function TroubleshootingList() {
               </div>
 
               {/* Takeaway & Tags */}
-              <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-orange-500/25 bg-orange-600/[0.06] px-4 py-3 sm:flex-row sm:items-center">
+              <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-orange-500/25 bg-orange-500/[0.08] px-4 py-3 sm:flex-row sm:items-center">
                 <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                  <strong className="font-mono text-orange-700 dark:text-orange-200/90/90">{t.takeaway} </strong>
+                  <strong className="font-mono text-orange-600 dark:text-orange-400">{t.takeaway} </strong>
                   {c.takeaway}
                 </p>
               </div>

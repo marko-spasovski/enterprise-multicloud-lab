@@ -18,7 +18,7 @@ function StatusPill({ status, lang }: { status: Status; lang: Lang }) {
   const label = STATUS_LABELS[lang][status];
   if (status === 'Done') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-orange-700 dark:text-orange-200/90">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/35 bg-orange-500/12 px-2.5 py-0.5 font-mono text-[11px] font-medium text-orange-600 dark:text-orange-400">
         <CheckCircle2 className="h-3 w-3" />
         {label}
       </span>
@@ -44,14 +44,14 @@ function StatusPill({ status, lang }: { status: Status; lang: Lang }) {
 }
 
 const CARD_RING: Record<CloudHost['id'], string> = {
-  gcp: 'border-orange-500/35 ring-1 ring-orange-500/20 bg-orange-600/[0.06] dark:bg-orange-600/[0.07]',
+  gcp: 'border-orange-500/35 ring-1 ring-orange-500/20 bg-orange-500/[0.08] dark:bg-orange-500/[0.10]',
   azure: 'border-cyan-500/60 ring-1 ring-cyan-500/30 bg-cyan-500/[0.06] dark:bg-cyan-500/[0.07]',
   aws: 'border-amber-500/60 ring-1 ring-amber-500/30 bg-amber-500/[0.06] dark:bg-amber-500/[0.07]',
   wireguard: 'border-violet-500/60 ring-1 ring-violet-500/30 bg-violet-500/[0.06] dark:bg-violet-500/[0.07]',
 };
 
 const NODE_BADGE: Record<CloudHost['id'], string> = {
-  gcp: 'text-orange-600 dark:text-orange-200/90/90 bg-orange-600/10 border-orange-500/25',
+  gcp: 'text-orange-600 dark:text-orange-400 bg-orange-500/12 border-orange-500/25',
   azure: 'text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border-cyan-500/25',
   aws: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/25',
   wireguard: 'text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/25',
@@ -121,7 +121,7 @@ export default function TopologyExplorer() {
                     ? t.meshPeers(node.vms.length)
                     : t.vmsBuilt(doneCount, node.vms.length)}
                 </span>
-                <span className="text-orange-600 opacity-80 transition-transform group-hover:translate-x-0.5 dark:text-orange-200/90/90">
+                <span className="text-orange-600 opacity-80 transition-transform group-hover:translate-x-0.5 dark:text-orange-400">
                   {isSelected ? t.viewing : t.inspect}
                 </span>
               </div>
@@ -137,7 +137,7 @@ export default function TopologyExplorer() {
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2.5">
               <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                {active.cloud} — <span className="font-mono text-orange-600 dark:text-orange-200/90/90">{active.name}</span>
+                {active.cloud} — <span className="font-mono text-orange-600 dark:text-orange-400">{active.name}</span>
               </h3>
               <StatusPill status={active.status} lang={lang} />
             </div>
@@ -152,7 +152,7 @@ export default function TopologyExplorer() {
               {active.firewall}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-slate-700 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-300">
-              <Network className="h-3.5 w-3.5 text-orange-400/90" />
+              <Network className="h-3.5 w-3.5 text-orange-400" />
               {active.wgIp}
             </span>
           </div>
@@ -161,7 +161,7 @@ export default function TopologyExplorer() {
         {/* Host Telemetry Strip */}
         <div className="grid gap-4 border-b border-slate-200 px-5 py-4 sm:grid-cols-3 sm:px-6 dark:border-slate-800/80">
           <div className="flex items-start gap-3">
-            <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-orange-400/90" />
+            <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-orange-400" />
             <div>
               <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                 {t.computeHypervisor}
@@ -205,7 +205,7 @@ export default function TopologyExplorer() {
                 <>
                   <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-orange-700 to-amber-600 transition-all duration-300"
+                      className="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-300"
                       style={{ width: `${Math.min(100, Math.round((active.ramUsedGb / active.ramMaxGb) * 100))}%` }}
                     />
                   </div>
@@ -250,7 +250,7 @@ export default function TopologyExplorer() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">{t.gateway}</span>
-                    <span className="text-orange-700 dark:text-orange-200/90/90">{vlan.gateway}</span>
+                    <span className="text-orange-600 dark:text-orange-400">{vlan.gateway}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">{t.mask}</span>
@@ -269,7 +269,7 @@ export default function TopologyExplorer() {
         {/* Hosted VMs / Peers Table */}
         <div className="px-5 py-4 sm:px-6">
           <div className="mb-3 flex items-center gap-2">
-            <Server className="h-4 w-4 text-orange-400/90" />
+            <Server className="h-4 w-4 text-orange-400" />
             <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {active.id === 'wireguard' ? t.wgMeshPeers : t.hostedVms} ({active.vms.length})
             </h4>

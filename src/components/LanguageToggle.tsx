@@ -34,7 +34,7 @@ export default function LanguageToggle() {
         title="Switch to English"
         className={`rounded-md px-2 py-1 transition-colors cursor-pointer ${
           !mounted || lang === 'en'
-            ? 'bg-orange-700 text-white dark:bg-orange-700/85 dark:text-orange-50'
+            ? 'bg-orange-500 text-white shadow-sm shadow-orange-500/20 dark:bg-orange-500 dark:text-white'
             : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
         }`}
       >
@@ -47,7 +47,7 @@ export default function LanguageToggle() {
         title="Preklopi v slovenščino"
         className={`rounded-md px-2 py-1 transition-colors cursor-pointer ${
           mounted && lang === 'sl'
-            ? 'bg-orange-700 text-white dark:bg-orange-700/85 dark:text-orange-50'
+            ? 'bg-orange-500 text-white shadow-sm shadow-orange-500/20 dark:bg-orange-500 dark:text-white'
             : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
         }`}
       >

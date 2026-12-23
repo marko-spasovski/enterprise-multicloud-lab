@@ -29,7 +29,7 @@ const layerNameSl: Record<string, string> = {
     <!-- Standardized Page Header -->
     <div class="mb-10 border-b border-slate-200 pb-8 dark:border-slate-800/80">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-600/10 px-3 py-1 font-mono text-xs font-medium text-orange-700 dark:text-orange-200/90">
+        <span class="inline-flex items-center gap-2 rounded-full border border-orange-500/35 bg-orange-500/12 px-3 py-1 font-mono text-xs font-medium text-orange-600 dark:text-orange-400">
           <span data-lang-only="en">{LAB_META.statusBadge}</span>
           <span data-lang-only="sl">Aktivna gradnja · Dan {LAB_META.currentDay} / Plast 2</span>
         </span>
@@ -42,7 +42,7 @@ const layerNameSl: Record<string, string> = {
       <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
         <span data-lang-only="en">Cloud Lab — </span>
         <span data-lang-only="sl">Oblačni laboratorij — </span>
-        <span class="font-mono text-orange-600 dark:text-orange-200/90/90">{LAB_META.domain}</span>
+        <span class="font-mono text-orange-600 dark:text-orange-400">{LAB_META.domain}</span>
       </h1>
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
         <span data-lang-only="en">Everything about my active 3-cloud enterprise lab in one place: interactive multi-cloud topology, Layer 0–6 progress, VLSM subnetting, 17-VM RAM budgets, Default-Deny firewall rules, Active Directory / PKI / DFS design, and the 102-topic study roadmap I follow.</span>
@@ -51,31 +51,31 @@ const layerNameSl: Record<string, string> = {
 
       <!-- Clean Internal Jump Bar -->
       <div class="mt-6 flex flex-wrap gap-2 font-mono text-xs">
-        <a href="#topology" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <a href="#topology" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/35 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           <span data-lang-only="en">01. Topology</span>
           <span data-lang-only="sl">01. Topologija</span>
         </a>
-        <a href="#progress" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <a href="#progress" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/35 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           <span data-lang-only="en">02. Layer 0–6 Progress</span>
           <span data-lang-only="sl">02. Napredek Plasti 0–6</span>
         </a>
-        <a href="#vlsm" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <a href="#vlsm" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/35 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           <span data-lang-only="en">03. VLSM &amp; VLANs</span>
           <span data-lang-only="sl">03. VLSM in VLAN-i</span>
         </a>
-        <a href="#inventory" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <a href="#inventory" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/35 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           <span data-lang-only="en">04. 17-VM Inventory</span>
           <span data-lang-only="sl">04. Popis 17 VM</span>
         </a>
-        <a href="#firewall" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <a href="#firewall" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/35 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           <span data-lang-only="en">05. Firewall Matrix</span>
           <span data-lang-only="sl">05. Požarni zid</span>
         </a>
-        <a href="#ad-design" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <a href="#ad-design" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/35 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           <span data-lang-only="en">06. AD / PKI / DFS</span>
           <span data-lang-only="sl">06. AD / PKI / DFS</span>
         </a>
-        <a href="#roadmap" class="rounded-lg border border-orange-500/22 bg-orange-600/10 px-3 py-1.5 font-semibold text-orange-700 hover:border-orange-500/35 dark:text-orange-200/90">
+        <a href="#roadmap" class="rounded-lg border border-orange-500/35 bg-orange-500/12 px-3 py-1.5 font-semibold text-orange-600 hover:border-orange-500/35 dark:text-orange-400">
           <span data-lang-only="en">07. 102-Topic Roadmap</span>
           <span data-lang-only="sl">07. Učni načrt (102)</span>
         </a>
@@ -114,8 +114,8 @@ const layerNameSl: Record<string, string> = {
         <div class="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">5 VLANs · VLSM /26</div>
         <div class="mt-1 font-mono text-xs text-slate-500">10.10.0.0/16 · WG 10.99.0.0/24</div>
       </div>
-      <a href="#roadmap" class="rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-orange-500/30 dark:border-slate-800/90 dark:bg-[#0b111d]">
-        <div class="font-mono text-[11px] uppercase tracking-wider text-orange-600 dark:text-orange-200/90/90">
+      <a href="#roadmap" class="rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-orange-500/35 dark:border-slate-800/90 dark:bg-[#0b111d]">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-orange-600 dark:text-orange-400">
           <span data-lang-only="en">Roadmap Progress</span>
           <span data-lang-only="sl">Napredek načrta</span>
         </div>
@@ -151,7 +151,7 @@ const layerNameSl: Record<string, string> = {
     <section id="progress" class="mb-16 scroll-mt-24 space-y-5">
       <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-400">
             <span data-lang-only="en">Execution Pipeline</span>
             <span data-lang-only="sl">Potek izvedbe</span>
           </span>
@@ -179,7 +179,7 @@ const layerNameSl: Record<string, string> = {
               class:list={[
                 'flex flex-col justify-between rounded-2xl border p-5',
                 isDone
-                  ? 'border-orange-500/30 bg-white dark:bg-[#0b131b]'
+                  ? 'border-orange-500/35 bg-white dark:bg-[#0b131b]'
                   : isInProgress
                     ? 'border-cyan-500/45 bg-white ring-1 ring-cyan-500/20 dark:bg-[#0a1420]'
                     : 'border-slate-200 bg-white/80 dark:border-slate-800/80 dark:bg-[#0b101b]/75',
@@ -192,7 +192,7 @@ const layerNameSl: Record<string, string> = {
                     <span data-lang-only="sl">{layerNameSl[item.layer] ?? item.layer}</span>
                   </span>
                   {isDone && (
-                    <span class="rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-orange-700 dark:text-orange-200/90">
+                    <span class="rounded-full border border-orange-500/35 bg-orange-500/12 px-2.5 py-0.5 font-mono text-[11px] font-medium text-orange-600 dark:text-orange-400">
                       <span data-lang-only="en">✓ Done</span>
                       <span data-lang-only="sl">✓ Zaključeno</span>
                     </span>
@@ -226,7 +226,7 @@ const layerNameSl: Record<string, string> = {
                   <ul class="mt-3 space-y-1 text-xs text-slate-700 dark:text-slate-300">
                     {item.completedHighlights.map((h) => (
                       <li class="flex items-start gap-2">
-                        <span class="text-orange-400/90">✓</span>
+                        <span class="text-orange-400">✓</span>
                         <span>{h}</span>
                       </li>
                     ))}
@@ -239,7 +239,7 @@ const layerNameSl: Record<string, string> = {
                   <div
                     class:list={[
                       'h-full rounded-full',
-                      isDone ? 'bg-orange-600' : isInProgress ? 'bg-cyan-500' : 'bg-slate-400/30',
+                      isDone ? 'bg-orange-500' : isInProgress ? 'bg-cyan-500' : 'bg-slate-400/30',
                     ]}
                     style={`width: ${item.progressPct}%`}
                   ></div>
@@ -257,7 +257,7 @@ const layerNameSl: Record<string, string> = {
     <!-- ================= 06. AD / AGDLP / PKI / DFS / DHCP FAILOVER DESIGN ================= -->
     <section id="ad-design" class="mt-16 scroll-mt-24 space-y-6">
       <div>
-        <div class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+        <div class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-400">
           <span data-lang-only="en">Identity, PKI, Storage &amp; Redundancy (Live on Azure Days 9–10)</span>
           <span data-lang-only="sl">Identiteta, PKI, datotečni strežnik in redundanca (Aktivno v Azure, dneva 9–10)</span>
         </div>
@@ -278,12 +278,12 @@ const layerNameSl: Record<string, string> = {
               <span data-lang-only="en">Organizational Unit (OU) Hierarchy</span>
               <span data-lang-only="sl">Hierarhija organizacijskih enot (OU)</span>
             </h3>
-            <span class="rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[11px] text-orange-700 dark:text-orange-200/90">
+            <span class="rounded-full border border-orange-500/35 bg-orange-500/12 px-2.5 py-0.5 font-mono text-[11px] text-orange-600 dark:text-orange-400">
               <span data-lang-only="en">Built · Days 9–10</span>
               <span data-lang-only="sl">Zgrajeno · Dneva 9–10</span>
             </span>
           </div>
-          <pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-[#070b14] dark:text-orange-200/90"><code>corp.slolearn.com (Forest &amp; Domain · NetBIOS: CORP)
+          <pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-[#070b14] dark:text-orange-400"><code>corp.slolearn.com (Forest &amp; Domain · NetBIOS: CORP)
  └── OU=Corp
       ├── OU=Admins           → adm-marko (Domain Admins)
       ├── OU=Users            → marko (IT), ana (HR)
@@ -300,7 +300,7 @@ const layerNameSl: Record<string, string> = {
               <span data-lang-only="en">AGDLP &amp; DFS Access-Based Enumeration</span>
               <span data-lang-only="sl">AGDLP in DFS Access-Based Enumeration</span>
             </h3>
-            <span class="rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[11px] text-orange-700 dark:text-orange-200/90">
+            <span class="rounded-full border border-orange-500/35 bg-orange-500/12 px-2.5 py-0.5 font-mono text-[11px] text-orange-600 dark:text-orange-400">
               <span data-lang-only="en">Live · Day 10</span>
               <span data-lang-only="sl">Aktivno · Dan 10</span>
             </span>
@@ -314,17 +314,17 @@ const layerNameSl: Record<string, string> = {
             <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-[#070b14]">
               <div class="text-[11px] text-slate-500">IT Department &amp; Linux SSH</div>
               <div class="mt-1 text-slate-800 dark:text-slate-200">
-                <span class="text-cyan-700 dark:text-cyan-400">marko</span> → <span class="text-orange-700 dark:text-orange-200/90/90">GG-IT</span> → <span class="text-amber-700 dark:text-amber-300">DL-Share-IT-RW</span> &amp; <span class="text-amber-700 dark:text-amber-300">DL-Share-Public-RW</span>
+                <span class="text-cyan-700 dark:text-cyan-400">marko</span> → <span class="text-orange-600 dark:text-orange-400">GG-IT</span> → <span class="text-amber-700 dark:text-amber-300">DL-Share-IT-RW</span> &amp; <span class="text-amber-700 dark:text-amber-300">DL-Share-Public-RW</span>
               </div>
               <div class="mt-1 text-slate-700 dark:text-slate-300">
-                <span class="text-cyan-700 dark:text-cyan-400">adm-marko, marko</span> → <span class="text-orange-700 dark:text-orange-200/90/90">Linux-SSH-Admins</span>
+                <span class="text-cyan-700 dark:text-cyan-400">adm-marko, marko</span> → <span class="text-orange-600 dark:text-orange-400">Linux-SSH-Admins</span>
               </div>
             </div>
 
             <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-[#070b14]">
               <div class="text-[11px] text-slate-500">HR Isolation (DFS ABE + FSRM Active Ransomware Screen + VSS)</div>
               <div class="mt-1 text-slate-800 dark:text-slate-200">
-                <span class="text-cyan-700 dark:text-cyan-400">ana</span> → <span class="text-orange-700 dark:text-orange-200/90/90">GG-HR</span> → <span class="text-amber-700 dark:text-amber-300">DL-Share-HR-RW</span> &amp; <span class="text-amber-700 dark:text-amber-300">DL-Share-Public-RW</span>
+                <span class="text-cyan-700 dark:text-cyan-400">ana</span> → <span class="text-orange-600 dark:text-orange-400">GG-HR</span> → <span class="text-amber-700 dark:text-amber-300">DL-Share-HR-RW</span> &amp; <span class="text-amber-700 dark:text-amber-300">DL-Share-Public-RW</span>
               </div>
             </div>
           </div>
@@ -337,15 +337,15 @@ const layerNameSl: Record<string, string> = {
           </h3>
           <ul class="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
             <li class="flex items-start gap-2">
-              <span class="mt-0.5 text-orange-400/90">✓</span>
+              <span class="mt-0.5 text-orange-400">✓</span>
               <span><strong>Enterprise Root CA:</strong> <code>Corp-Slolearn-CA</code> (RSA-4096 / SHA-256) with <code>CorpWebServerSAN</code> Multi-SAN template &amp; live LDAPS <code>:636</code> on both DCs.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="mt-0.5 text-orange-400/90">✓</span>
+              <span class="mt-0.5 text-orange-400">✓</span>
               <span><strong>Cross-Pointed DNS:</strong> <code>dc01</code> uses <code>10.10.10.11</code> + <code>127.0.0.1</code>; <code>dc02</code> uses <code>10.10.10.10</code> + <code>127.0.0.1</code>, forwarding via <code>10.10.10.1</code>.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="mt-0.5 text-orange-400/90">✓</span>
+              <span class="mt-0.5 text-orange-400">✓</span>
               <span><strong>Secure Dynamic Reverse Zones:</strong> <code>10.10.10</code>, <code>10.10.20</code>, and <code>10.10.30.in-addr.arpa</code>.</span>
             </li>
           </ul>
@@ -358,15 +358,15 @@ const layerNameSl: Record<string, string> = {
           </h3>
           <ul class="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
             <li class="flex items-start gap-2">
-              <span class="mt-0.5 text-orange-400/90">✓</span>
+              <span class="mt-0.5 text-orange-400">✓</span>
               <span><strong>AD-Authorized Dual Servers:</strong> Both <code>dc01</code> and <code>dc02</code> authorized via <code>Add-DhcpServerInDC</code>.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="mt-0.5 text-orange-400/90">✓</span>
+              <span class="mt-0.5 text-orange-400">✓</span>
               <span><strong>VLAN 30 Scope (<code>10.10.30.100–200</code>):</strong> 50/50 Load-Balance Failover advertising Gateway <code>10.10.30.1</code> and DNS <code>.10.10</code> / <code>.10.11</code>.</span>
             </li>
             <li class="flex items-start gap-2">
-              <span class="mt-0.5 text-orange-400/90">✓</span>
+              <span class="mt-0.5 text-orange-400">✓</span>
               <span><strong>Cross-VLAN DHCRelay (Live · Day 10):</strong> <code>fw02</code> relays <code>OPT3</code> (VLAN 30) broadcasts to <code>10.10.10.10</code> &amp; <code>10.10.10.11</code>.</span>
             </li>
           </ul>
@@ -377,7 +377,7 @@ const layerNameSl: Record<string, string> = {
     <!-- ================= 07. 102-TOPIC STUDY ROADMAP ================= -->
     <section id="roadmap" class="mt-20 scroll-mt-24 border-t border-slate-200 pt-14 dark:border-slate-800/80">
       <div class="mb-8">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-400">
           <span data-lang-only="en">Study &amp; Build Checklist · 102 Topics (75 Core ★)</span>
           <span data-lang-only="sl">Kontrolni seznam učenja in gradnje · 102 tem (75 ključnih ★)</span>
         </span>

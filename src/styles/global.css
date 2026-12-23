@@ -6,6 +6,13 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Warm Ubuntu-inspired Orange palette (#E95420 core) */
+  --color-orange-300: #f99b73;
+  --color-orange-400: #f27442;
+  --color-orange-500: #e95420;
+  --color-orange-600: #d84716;
+  --color-orange-700: #c23d10;
 }
 
 @layer base {
@@ -167,13 +174,13 @@ html.dark .lab-prose strong {
 }
 
 .lab-prose a {
-  color: #ea580c;
+  color: #e95420;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 html.dark .lab-prose a {
-  color: #d98a54;
+  color: #f27442;
 }
 
 .lab-prose hr {
@@ -215,16 +222,16 @@ html.dark .lab-prose hr {
   font-size: 0.84em;
   padding: 0.15rem 0.42rem;
   border-radius: 0.375rem;
-  background-color: rgba(234, 88, 12, 0.08);
-  border: 1px solid rgba(234, 88, 12, 0.2);
-  color: #c2410c;
+  background-color: rgba(233, 84, 32, 0.09);
+  border: 1px solid rgba(233, 84, 32, 0.24);
+  color: #d84716;
   word-break: break-word;
 }
 
 html.dark .lab-prose :not(pre) > code {
-  background-color: rgba(251, 146, 60, 0.09);
-  border-color: rgba(251, 146, 60, 0.2);
-  color: #e5a97c;
+  background-color: rgba(233, 84, 32, 0.12);
+  border-color: rgba(242, 116, 66, 0.26);
+  color: #f27442;
 }
 
 /* Code blocks + copy button wrapper */
@@ -284,8 +291,8 @@ html.dark .lab-prose .code-block-header {
 }
 
 .lab-prose .copy-code-btn:hover {
-  border-color: #c2410c;
-  color: #ea580c;
+  border-color: #e95420;
+  color: #e95420;
 }
 
 html.dark .lab-prose .copy-code-btn {
@@ -295,8 +302,8 @@ html.dark .lab-prose .copy-code-btn {
 }
 
 html.dark .lab-prose .copy-code-btn:hover {
-  border-color: rgba(249, 115, 22, 0.6);
-  color: #d98a54;
+  border-color: rgba(233, 84, 32, 0.7);
+  color: #f27442;
 }
 
 /* Tables inside Markdown */
@@ -358,11 +365,11 @@ html.dark .lab-prose td {
 }
 
 .lab-prose tbody tr:hover {
-  background-color: rgba(234, 88, 12, 0.04);
+  background-color: rgba(233, 84, 32, 0.05);
 }
 
 html.dark .lab-prose tbody tr:hover {
-  background-color: rgba(251, 146, 60, 0.04);
+  background-color: rgba(233, 84, 32, 0.06);
 }
 
 /* Clean print formatting for /cv page */

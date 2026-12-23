@@ -22,7 +22,7 @@ function StatusBadge({ status, lang }: { status: Status; lang: Lang }) {
   const label = STATUS_LABELS[lang][status];
   if (status === 'Done') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-orange-500/30 bg-orange-600/10 px-2 py-0.5 font-mono text-[11px] font-medium text-orange-700 dark:text-orange-200/90">
+      <span className="inline-flex items-center gap-1 rounded-full border border-orange-500/35 bg-orange-500/12 px-2 py-0.5 font-mono text-[11px] font-medium text-orange-600 dark:text-orange-400">
         <CheckCircle2 className="h-3 w-3" />
         {label}
       </span>
@@ -80,7 +80,7 @@ export default function ArchitectureExplorer() {
               {t.vlsmTitle}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              {t.vlsmDescBefore} <code className="font-mono text-xs text-cyan-700 dark:text-cyan-300">10.10.0.0/16</code> {t.vlsmDescMid} <code className="font-mono text-xs text-orange-700 dark:text-orange-200/90">/26</code> {t.vlsmDescAfter}
+              {t.vlsmDescBefore} <code className="font-mono text-xs text-cyan-700 dark:text-cyan-300">10.10.0.0/16</code> {t.vlsmDescMid} <code className="font-mono text-xs text-orange-600 dark:text-orange-400">/26</code> {t.vlsmDescAfter}
             </p>
           </div>
 
@@ -92,7 +92,7 @@ export default function ArchitectureExplorer() {
                 onClick={() => setVlanCloud(cloud)}
                 className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors cursor-pointer ${
                   vlanCloud === cloud
-                    ? 'bg-orange-700 text-white dark:bg-orange-700/85 dark:text-orange-50'
+                    ? 'bg-orange-500 text-white shadow-sm shadow-orange-500/20 dark:bg-orange-500 dark:text-white'
                     : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
                 }`}
               >
@@ -141,7 +141,7 @@ export default function ArchitectureExplorer() {
                     <td className="px-4 py-3 font-mono text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">
                       {row.owner}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs font-semibold text-slate-900 dark:text-orange-200/90 whitespace-nowrap">
+                    <td className="px-4 py-3 font-mono text-xs font-semibold text-slate-900 dark:text-orange-400 whitespace-nowrap">
                       {row.cidr}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
@@ -168,7 +168,7 @@ export default function ArchitectureExplorer() {
       <section id="inventory" className="scroll-mt-24 space-y-5">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-400">
               <Server className="h-3.5 w-3.5" />
               {t.fleetCapacityTag}
             </div>
@@ -192,7 +192,7 @@ export default function ArchitectureExplorer() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-slate-900 dark:text-white">
-                    <HardDrive className="h-3.5 w-3.5 text-orange-400/90" />
+                    <HardDrive className="h-3.5 w-3.5 text-orange-400" />
                     {b.host}
                   </span>
                   <span className="font-mono text-xs font-semibold text-cyan-700 dark:text-cyan-400">
@@ -204,7 +204,7 @@ export default function ArchitectureExplorer() {
                     className={`h-full rounded-full ${
                       pct >= 95
                         ? 'bg-gradient-to-r from-amber-500 to-rose-500'
-                        : 'bg-gradient-to-r from-orange-700 to-amber-600'
+                        : 'bg-gradient-to-r from-orange-500 to-amber-400'
                     }`}
                     style={{ width: `${pct}%` }}
                   />
@@ -228,7 +228,7 @@ export default function ArchitectureExplorer() {
                   onClick={() => setVmCloud(c)}
                   className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors cursor-pointer ${
                     vmCloud === c
-                      ? 'bg-orange-700 text-white dark:bg-orange-700/85 dark:text-orange-50'
+                      ? 'bg-orange-500 text-white shadow-sm shadow-orange-500/20 dark:bg-orange-500 dark:text-white'
                       : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
                   }`}
                 >
@@ -351,7 +351,7 @@ export default function ArchitectureExplorer() {
                 onClick={() => setFwZone(z)}
                 className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors cursor-pointer ${
                   fwZone === z
-                    ? 'bg-orange-700 text-white dark:bg-orange-700/85 dark:text-orange-50'
+                    ? 'bg-orange-500 text-white shadow-sm shadow-orange-500/20 dark:bg-orange-500 dark:text-white'
                     : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
                 }`}
               >
@@ -398,7 +398,7 @@ export default function ArchitectureExplorer() {
                           {t.policyDmz}
                         </span>
                       ) : (
-                        <span className="rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-orange-700 dark:text-orange-200/90">
+                        <span className="rounded-full border border-orange-500/35 bg-orange-500/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-orange-600 dark:text-orange-400">
                           {t.policyPass}
                         </span>
                       )}

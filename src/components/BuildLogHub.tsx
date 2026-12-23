@@ -56,7 +56,7 @@ export default function BuildLogHub({ entries }: { entries: BuildLogSummary[] })
           }}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
             tab === 'logs'
-              ? 'bg-orange-700 text-white dark:bg-orange-700/85 dark:text-orange-50'
+              ? 'bg-orange-500 text-white shadow-sm shadow-orange-500/20 dark:bg-orange-500 dark:text-white'
               : 'border border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
           }`}
         >
@@ -72,7 +72,7 @@ export default function BuildLogHub({ entries }: { entries: BuildLogSummary[] })
           }}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-semibold transition-colors cursor-pointer ${
             tab === 'troubleshooting'
-              ? 'bg-orange-700 text-white dark:bg-orange-700/85 dark:text-orange-50'
+              ? 'bg-orange-500 text-white shadow-sm shadow-orange-500/20 dark:bg-orange-500 dark:text-white'
               : 'border border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
           }`}
         >
@@ -103,11 +103,11 @@ export default function BuildLogHub({ entries }: { entries: BuildLogSummary[] })
               <a
                 key={entry.id}
                 href={`/build-log/${entry.id}`}
-                className="group block rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-orange-500/30 sm:p-6 dark:border-slate-800/90 dark:bg-[#0b111d]"
+                className="group block rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-orange-500/35 sm:p-6 dark:border-slate-800/90 dark:bg-[#0b111d]"
               >
                 <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                    <span className="rounded-lg border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-bold text-orange-700 dark:text-orange-200/90">
+                    <span className="rounded-lg border border-orange-500/35 bg-orange-500/12 px-2.5 py-0.5 font-bold text-orange-600 dark:text-orange-400">
                       {t.dayUpperPad(entry.day)}
                     </span>
                     <span className="text-slate-500 dark:text-slate-400">{entry.date}</span>
@@ -120,7 +120,7 @@ export default function BuildLogHub({ entries }: { entries: BuildLogSummary[] })
                     </span>
                   </div>
 
-                  <span className="font-mono text-xs font-medium text-orange-600 transition-transform group-hover:translate-x-1 dark:text-orange-200/90/90">
+                  <span className="font-mono text-xs font-medium text-orange-600 transition-transform group-hover:translate-x-1 dark:text-orange-400">
                     {t.readDay(entry.day)}
                   </span>
                 </div>

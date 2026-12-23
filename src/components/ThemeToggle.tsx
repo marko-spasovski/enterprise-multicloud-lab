@@ -27,7 +27,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-orange-500/30 hover:text-orange-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-orange-500/30 dark:hover:text-orange-400 cursor-pointer"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-orange-500/35 hover:text-orange-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-orange-500/35 dark:hover:text-orange-400 cursor-pointer"
     >
       {mounted ? (
         isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />

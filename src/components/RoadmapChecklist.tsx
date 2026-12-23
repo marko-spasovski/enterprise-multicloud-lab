@@ -62,13 +62,13 @@ export default function RoadmapChecklist() {
             <span className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {t.overallProgress}
             </span>
-            <span className="font-mono text-sm font-bold text-orange-600 dark:text-orange-200/90/90">
+            <span className="font-mono text-sm font-bold text-orange-600 dark:text-orange-400">
               {stats.completed} / {stats.total} ({overallPct}%)
             </span>
           </div>
           <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-orange-700 to-amber-600 transition-all"
+              className="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all"
               style={{ width: `${overallPct}%` }}
             />
           </div>
@@ -116,7 +116,7 @@ export default function RoadmapChecklist() {
               onClick={() => setFilter(btn.id)}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-xs font-medium transition-colors cursor-pointer ${
                 filter === btn.id
-                  ? 'bg-orange-700 text-white dark:bg-orange-700/85 dark:text-orange-50'
+                  ? 'bg-orange-500 text-white shadow-sm shadow-orange-500/20 dark:bg-orange-500 dark:text-white'
                   : 'border border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
               }`}
             >
@@ -124,7 +124,7 @@ export default function RoadmapChecklist() {
               <span
                 className={`rounded px-1.5 py-0.5 text-[10px] ${
                   filter === btn.id
-                    ? 'bg-white/20 text-white dark:bg-slate-950/20 dark:text-slate-950'
+                    ? 'bg-white/20 text-white dark:bg-white/20 dark:text-white'
                     : 'bg-slate-200/80 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
                 }`}
               >
@@ -201,7 +201,7 @@ export default function RoadmapChecklist() {
                   <div className="w-28">
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
                       <div
-                        className="h-full rounded-full bg-orange-600"
+                        className="h-full rounded-full bg-orange-500"
                         style={{ width: `${layerPct}%` }}
                       />
                     </div>
@@ -218,13 +218,13 @@ export default function RoadmapChecklist() {
                     key={topic.id}
                     className={`flex items-start gap-3.5 px-5 py-3.5 transition-colors ${
                       topic.completed
-                        ? 'bg-orange-600/[0.03] hover:bg-orange-600/[0.06]'
+                        ? 'bg-orange-500/[0.04] hover:bg-orange-500/[0.08]'
                         : 'hover:bg-slate-50 dark:hover:bg-slate-800/25'
                     }`}
                   >
                     <div className="mt-0.5 shrink-0">
                       {topic.completed ? (
-                        <CheckCircle2 className="h-4.5 w-4.5 text-orange-400/90" />
+                        <CheckCircle2 className="h-4.5 w-4.5 text-orange-400" />
                       ) : (
                         <Circle className="h-4.5 w-4.5 text-slate-300 dark:text-slate-700" />
                       )}
@@ -256,7 +256,7 @@ export default function RoadmapChecklist() {
                           {topic.section}
                         </span>
                         {topic.completedRef && (
-                          <span className="ml-auto rounded-md border border-orange-500/30 bg-orange-600/10 px-2 py-0.5 font-mono text-[10px] font-medium text-orange-700 dark:text-orange-200/90">
+                          <span className="ml-auto rounded-md border border-orange-500/35 bg-orange-500/12 px-2 py-0.5 font-mono text-[10px] font-medium text-orange-600 dark:text-orange-400">
                             {t.verifiedPrefix} {topic.completedRef}
                           </span>
                         )}
