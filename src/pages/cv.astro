@@ -8,6 +8,80 @@ import {
   ACTIVE_PROJECT,
   CV_LANGUAGES,
 } from '../data/cvData';
+
+const oktaBulletsSl = [
+  {
+    lead: 'Help desk in SAP podpora:',
+    text: 'Nudil telefonsko in terensko podporo ter reševal težave s prenosniki, monitorji, periferijo in programsko opremo zaposlenih, vključno s SAP opravili.',
+  },
+  {
+    lead: 'Priprava delovnih postaj in strojne opreme:',
+    text: 'Celovito nameščal in pripravljal delovne postaje za zaposlene (namestitve OS, posodobitve in popravila strojne opreme).',
+  },
+  {
+    lead: 'Active Directory in skupinski pravilniki (GPO):',
+    text: 'Upravljal AD račune, dostopne pravice in GPO-je v Windows Server okoljih, vključno z odpravljanjem napak in nadzorom.',
+  },
+  {
+    lead: 'Avtomatizacija IT nalog v C#:',
+    text: 'Avtomatiziral administrativna in operativna opravila v jeziku C# ter zmanjšal ročno ponavljajoče se delo za IT ekipo.',
+  },
+  {
+    lead: 'Omrežna in strežniška infrastruktura:',
+    text: 'Podpiral stikala, usmerjevalnike, VLAN-e, podomrežja, optične povezave in vzdrževanje strežnikov.',
+  },
+];
+
+const projectBulletsSl = [
+  {
+    lead: 'Večoblačno omrežje brez prekrivanja:',
+    text: 'Zasnoval nadomrežje 10.10.0.0/16 z /26 VLSM razdelitvijo čez 3 oblake, 5 segmentiranih VLAN-ov in požarne zidove OPNsense 26.7 (Default-Deny) z DHCRelay.',
+  },
+  {
+    lead: 'Vgnezdeni hipervizorji v 3 oblakih:',
+    text: 'Vzpostavil gostitelje na GCP (Proxmox VE), Azure (Windows Server 2025 Hyper-V) in AWS (Proxmox VE) z discipliniranim izklapljanjem za varčevanje z viri.',
+  },
+  {
+    lead: 'Redundantno Windows jedro, PKI in datotečne storitve:',
+    text: 'Postavil dc01 + dc02 (AD DS, DNS, 50/50 DHCP Failover), ca01 (AD CS Enterprise Root CA + LDAPS :636 + Multi-SAN predloga) in fs01 (SMB/AGDLP, DFS, ABE, FSRM, VSS).',
+  },
+  {
+    lead: 'Javna dokumentacija korak za korakom:',
+    text: 'Zabeležil vsak ukaz, test okvare in resničen primer odpravljanja napak (AD replikacija 58/1722/1908, AD CS 0x80072082, OPNsense pf reload, DFS ABE UAC žeton).',
+  },
+];
+
+const skillCategorySl: Record<string, string> = {
+  'Windows, Linux & IT Support': 'Windows, Linux in IT podpora',
+  'Networking & Security': 'Omrežja in varnost',
+  'Cloud & Virtualization': 'Oblak in virtualizacija',
+  'Scripting & Software Background': 'Skriptiranje in razvojno ozadje',
+};
+
+const educationSl = [
+  {
+    degree: 'Magistrski študij informatike in podatkovnih tehnologij',
+    institution: 'Univerza v Mariboru, Fakulteta za elektrotehniko, računalništvo in informatiko (FERI)',
+    location: 'Maribor, Slovenija',
+    period: '10/2025 – danes',
+    status: 'V teku',
+    isCurrent: true,
+  },
+  {
+    degree: 'Diplomski študij programskega inženirstva (B.Sc.)',
+    institution: 'American College Skopje',
+    location: 'Skopje, Severna Makedonija',
+    period: '09/2022 – 06/2025',
+    status: 'Zaključeno',
+    isCurrent: false,
+  },
+];
+
+const languagesSl = [
+  { language: 'Makedonščina', level: 'Materni jezik', pct: 100 },
+  { language: 'Angleščina', level: 'Profesionalno delovno znanje', pct: 95 },
+  { language: 'Slovenščina', level: 'Osnovno delovno znanje (aktivno izpopolnjevanje)', pct: 55 },
+];
 ---
 
 <Layout
@@ -32,13 +106,15 @@ import {
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <span class="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-orange-700 dark:text-orange-200/90">
-                {CV_PROFILE.availability}
+                <span data-lang-only="en">{CV_PROFILE.availability}</span>
+                <span data-lang-only="sl">Odprt za vloge mlajšega sistemskega administratorja in IT infrastrukture v Sloveniji ali EU</span>
               </span>
               <h1 class="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
                 {CV_PROFILE.name}
               </h1>
               <p class="mt-1 font-display text-sm font-semibold text-orange-700 sm:text-base dark:text-orange-200/90/90">
-                {CV_PROFILE.headline}
+                <span data-lang-only="en">{CV_PROFILE.headline}</span>
+                <span data-lang-only="sl">Mlajši sistemski administrator · Windows · Linux · Omrežja · Večoblačna infrastruktura</span>
               </p>
             </div>
 
@@ -47,12 +123,16 @@ import {
               onclick="window.print()"
               class="no-print inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 font-mono text-xs font-medium text-slate-800 transition-colors hover:border-orange-500/35 hover:text-orange-700 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-orange-500/35 dark:hover:text-orange-400"
             >
-              Print / Save PDF
+              <span data-lang-only="en">Print / Save PDF</span>
+              <span data-lang-only="sl">Natisni / Shrani PDF</span>
             </button>
           </div>
 
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 font-mono text-xs text-slate-600 dark:text-slate-400">
-            <span>📍 {CV_PROFILE.location}</span>
+            <span>
+              <span data-lang-only="en">📍 {CV_PROFILE.location}</span>
+              <span data-lang-only="sl">📍 Maribor, Slovenija</span>
+            </span>
             <a href={`mailto:${CV_PROFILE.email}`} class="text-cyan-700 hover:underline dark:text-cyan-400">
               ✉ {CV_PROFILE.email}
             </a>
@@ -79,7 +159,8 @@ import {
               LinkedIn ↗
             </a>
             <span class="rounded-lg border border-orange-500/25 bg-orange-600/10 px-2.5 py-1 text-orange-700 dark:text-orange-200/90">
-              Hack The Box Active
+              <span data-lang-only="en">Hack The Box Active</span>
+              <span data-lang-only="sl">Aktiven na Hack The Box</span>
             </span>
           </div>
         </div>
@@ -90,17 +171,22 @@ import {
       <!-- 01 · PROFILE -->
       <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800/90 dark:bg-[#0b111d]">
         <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
-          01 · Profile
+          <span data-lang-only="en">01 · Profile</span>
+          <span data-lang-only="sl">01 · Profil</span>
         </h2>
-        <p class="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px] dark:text-slate-300">
+        <p data-lang-only="en" class="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px] dark:text-slate-300">
           <strong class="font-semibold text-slate-900 dark:text-white">Junior System &amp; Infrastructure Administrator</strong> with a <strong class="font-semibold text-slate-900 dark:text-white">B.Sc. in Software Engineering</strong>, currently pursuing an <strong class="font-semibold text-slate-900 dark:text-white">M.Sc. in Informatics and Data Technologies</strong> at the University of Maribor (FERI). During an <strong class="font-semibold text-slate-900 dark:text-white">8-month System Engineer internship at OKTA AD</strong>, I worked hands-on with <strong class="font-semibold text-slate-900 dark:text-white">Windows Server, Active Directory, Group Policy, networking</strong> (VLANs, switches, routers, subnets), help desk support, and <strong class="font-semibold text-slate-900 dark:text-white">C# automation</strong>. Alongside systems and networking, I bring a solid programming background (<strong class="font-semibold text-slate-900 dark:text-white">C#, Java, Python</strong>, full-stack development) that helps me automate admin tasks and understand how applications rely on the underlying infrastructure. Still a dedicated student and learner who values <strong class="font-semibold text-slate-900 dark:text-white">mentorship and teamwork</strong>, I am actively seeking a <strong class="font-semibold text-slate-900 dark:text-white">Junior System Administrator or IT Infrastructure role in Slovenia or remote/EU</strong> where I can learn from experienced mentors, contribute from day one, and grow.
+        </p>
+        <p data-lang-only="sl" class="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px] dark:text-slate-300">
+          <strong class="font-semibold text-slate-900 dark:text-white">Mlajši sistemski in infrastrukturni administrator</strong> z zaključeno <strong class="font-semibold text-slate-900 dark:text-white">diplomo iz programskega inženirstva</strong>, ki trenutno opravlja <strong class="font-semibold text-slate-900 dark:text-white">magistrski študij informatike in podatkovnih tehnologij</strong> na Univerzi v Mariboru (FERI). Med <strong class="font-semibold text-slate-900 dark:text-white">8-mesečno prakso sistemskega inženirja v OKTA AD</strong> sem praktično delal z okolji <strong class="font-semibold text-slate-900 dark:text-white">Windows Server, Active Directory, Group Policy, omrežji</strong> (VLAN-i, stikala, usmerjevalniki, podomrežja), podporo uporabnikom in <strong class="font-semibold text-slate-900 dark:text-white">avtomatizacijo v C#</strong>. Poleg sistemov in omrežij prinašam močno programersko ozadje (<strong class="font-semibold text-slate-900 dark:text-white">C#, Java, Python</strong>, full-stack razvoj), ki mi pomaga avtomatizirati naloge in razumeti, kako aplikacije delujejo na infrastrukturi. Kot predan študent, ki ceni <strong class="font-semibold text-slate-900 dark:text-white">mentorstvo in timsko delo</strong>, aktivno iščem priložnost kot <strong class="font-semibold text-slate-900 dark:text-white">mlajši sistemski administrator ali IT infrastrukturni inženir v Sloveniji ali na daljavo v EU</strong>.
         </p>
       </section>
 
       <!-- 02 · EXPERIENCE -->
       <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800/90 dark:bg-[#0b111d]">
         <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
-          02 · Experience
+          <span data-lang-only="en">02 · Experience</span>
+          <span data-lang-only="sl">02 · Izkušnje</span>
         </h2>
 
         <div class="mt-5 space-y-6">
@@ -109,17 +195,32 @@ import {
               <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
                 <div>
                   <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
-                    {exp.role} — <span class="text-orange-600 dark:text-orange-200/90/90">{exp.company}</span>
+                    <span data-lang-only="en">{exp.role} — <span class="text-orange-600 dark:text-orange-200/90/90">{exp.company}</span></span>
+                    <span data-lang-only="sl">Pripravnik sistemski inženir — <span class="text-orange-600 dark:text-orange-200/90/90">{exp.company}</span></span>
                   </h3>
-                  <p class="font-mono text-xs text-slate-500 dark:text-slate-400">{exp.location}</p>
+                  <p class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                    <span data-lang-only="en">{exp.location}</span>
+                    <span data-lang-only="sl">Skopje, Severna Makedonija</span>
+                  </p>
                 </div>
                 <span class="rounded-lg bg-orange-600/10 px-2.5 py-1 font-mono text-xs font-semibold text-orange-700 dark:text-orange-200/90">
                   {exp.period}
                 </span>
               </div>
 
-              <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              <ul data-lang-only="en" class="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                 {exp.bullets.map((b) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-600"></span>
+                    <span>
+                      <strong class="font-semibold text-slate-900 dark:text-white">{b.lead}</strong> {b.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <ul data-lang-only="sl" class="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                {oktaBulletsSl.map((b) => (
                   <li class="flex items-start gap-2.5">
                     <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-600"></span>
                     <span>
@@ -137,10 +238,12 @@ import {
       <section id="projects" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800/90 dark:bg-[#0b111d]">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
-            03 · Active Hands-On Lab Project
+            <span data-lang-only="en">03 · Active Hands-On Lab Project</span>
+            <span data-lang-only="sl">03 · Aktivni praktični laboratorijski projekt</span>
           </h2>
           <span class="rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-orange-700 dark:text-orange-200/90">
-            {ACTIVE_PROJECT.badge}
+            <span data-lang-only="en">{ACTIVE_PROJECT.badge}</span>
+            <span data-lang-only="sl">Aktivna gradnja · Dan 10 / Plast 2</span>
           </span>
         </div>
 
@@ -151,10 +254,12 @@ import {
             </h3>
             <div class="no-print flex items-center gap-3 font-mono text-xs">
               <a href="/architecture" class="font-semibold text-orange-600 hover:underline dark:text-orange-200/90/90">
-                Architecture →
+                <span data-lang-only="en">Architecture →</span>
+                <span data-lang-only="sl">Arhitektura →</span>
               </a>
               <a href="/build-log" class="font-semibold text-cyan-700 hover:underline dark:text-cyan-400">
-                Build Log →
+                <span data-lang-only="en">Build Log →</span>
+                <span data-lang-only="sl">Dnevnik gradnje →</span>
               </a>
               <a
                 href={CV_PROFILE.links.labRepo}
@@ -168,11 +273,23 @@ import {
           </div>
 
           <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-            {ACTIVE_PROJECT.summary}
+            <span data-lang-only="en">{ACTIVE_PROJECT.summary}</span>
+            <span data-lang-only="sl">Podjetniško infrastrukturno okolje čez GCP, Azure in AWS — ročno zgrajeno od golih hipervizorjev in 802.1Q VLAN-ov do Default-Deny požarnih zidov OPNsense, podvojenega Active Directory jedra, internega PKI (AD CS + LDAPS :636), DFS/ABE/FSRM datotečnega strežnika ter prihajajočih Linux/SIEM plasti.</span>
           </p>
 
-          <ul class="mt-3.5 space-y-2 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
+          <ul data-lang-only="en" class="mt-3.5 space-y-2 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
             {ACTIVE_PROJECT.bullets.map((b) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500"></span>
+                <span>
+                  <strong class="font-semibold text-slate-900 dark:text-white">{b.lead}</strong> {b.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <ul data-lang-only="sl" class="mt-3.5 space-y-2 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
+            {projectBulletsSl.map((b) => (
               <li class="flex items-start gap-2.5">
                 <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500"></span>
                 <span>
@@ -192,17 +309,19 @@ import {
         </div>
       </section>
 
-      <!-- 04 · TECHNICAL SKILLS (CONCISE SYSADMIN FOCUS) -->
+      <!-- 04 · TECHNICAL SKILLS -->
       <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800/90 dark:bg-[#0b111d]">
         <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
-          04 · Core Technical Skills
+          <span data-lang-only="en">04 · Core Technical Skills</span>
+          <span data-lang-only="sl">04 · Ključna tehnična znanja</span>
         </h2>
 
         <div class="mt-5 grid gap-4 md:grid-cols-2">
           {CV_SKILLS.map((group) => (
             <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#080d17]">
               <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
-                {group.category}
+                <span data-lang-only="en">{group.category}</span>
+                <span data-lang-only="sl">{skillCategorySl[group.category] ?? group.category}</span>
               </h3>
               <div class="mt-2.5 flex flex-wrap gap-1.5">
                 {group.items.map((item) => (
@@ -220,10 +339,11 @@ import {
       <div class="grid gap-6 lg:grid-cols-12">
         <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7 dark:border-slate-800/90 dark:bg-[#0b111d]">
           <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
-            05 · Education
+            <span data-lang-only="en">05 · Education</span>
+            <span data-lang-only="sl">05 · Izobrazba</span>
           </h2>
 
-          <div class="mt-5 space-y-4">
+          <div data-lang-only="en" class="mt-5 space-y-4">
             {CV_EDUCATION.map((edu) => (
               <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#080d17]">
                 <div class="flex items-center justify-between gap-2">
@@ -250,15 +370,66 @@ import {
               </div>
             ))}
           </div>
+
+          <div data-lang-only="sl" class="mt-5 space-y-4">
+            {educationSl.map((edu) => (
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#080d17]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-semibold text-cyan-700 dark:text-cyan-400">
+                    {edu.period}
+                  </span>
+                  <span
+                    class:list={[
+                      'rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold',
+                      edu.isCurrent
+                        ? 'bg-orange-600/10 text-orange-700 dark:text-orange-200/90'
+                        : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+                    ]}
+                  >
+                    {edu.status}
+                  </span>
+                </div>
+                <h3 class="mt-1.5 font-display text-base font-bold text-slate-900 dark:text-white">
+                  {edu.degree}
+                </h3>
+                <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                  {edu.institution} · {edu.location}
+                </p>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-5 dark:border-slate-800/90 dark:bg-[#0b111d]">
           <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
-            06 · Languages
+            <span data-lang-only="en">06 · Languages</span>
+            <span data-lang-only="sl">06 · Jeziki</span>
           </h2>
 
-          <div class="mt-5 space-y-3.5">
+          <div data-lang-only="en" class="mt-5 space-y-3.5">
             {CV_LANGUAGES.map((lang) => (
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#080d17]">
+                <div class="flex items-baseline justify-between">
+                  <span class="font-display text-sm font-bold text-slate-900 dark:text-white">
+                    {lang.language}
+                  </span>
+                  <span class="font-mono text-[11px] text-orange-600 dark:text-orange-200/90/90">
+                    {lang.pct}%
+                  </span>
+                </div>
+                <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{lang.level}</p>
+                <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                  <div
+                    class="h-full rounded-full bg-gradient-to-r from-orange-700 to-amber-600"
+                    style={`width: ${lang.pct}%`}
+                  ></div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div data-lang-only="sl" class="mt-5 space-y-3.5">
+            {languagesSl.map((lang) => (
               <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#080d17]">
                 <div class="flex items-baseline justify-between">
                   <span class="font-display text-sm font-bold text-slate-900 dark:text-white">

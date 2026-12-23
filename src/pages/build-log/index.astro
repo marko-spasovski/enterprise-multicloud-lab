@@ -19,20 +19,23 @@ const entries = (await getCollection('build-log'))
 ---
 
 <Layout
-  title="Build Log & Troubleshooting Notes (Days 1–9)"
-  description="Chronological daily lab notes (Day 1 through Day 9) and real troubleshooting case studies from building the corp.slolearn.com multi-cloud lab manually."
+  title={`Build Log & Troubleshooting Notes (Days 1–${entries.length})`}
+  description={`Chronological daily lab notes (Day 1 through Day ${entries.length}) and real troubleshooting case studies from building the corp.slolearn.com multi-cloud lab manually.`}
 >
   <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
     <!-- Standardized Page Header -->
     <div class="mb-8">
       <div class="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-600/10 px-3 py-1 font-mono text-xs font-medium text-orange-700 dark:text-orange-200/90">
-        {entries.length} Daily Logs · {TROUBLESHOOTING_CASES.length} Troubleshooting Notes
+        <span data-lang-only="en">{entries.length} Daily Logs · {TROUBLESHOOTING_CASES.length} Troubleshooting Notes</span>
+        <span data-lang-only="sl">{entries.length} dnevnih zapisov · {TROUBLESHOOTING_CASES.length} primerov odpravljanja napak</span>
       </div>
       <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-        Build Log &amp; Troubleshooting Notes
+        <span data-lang-only="en">Build Log &amp; Troubleshooting Notes</span>
+        <span data-lang-only="sl">Dnevnik gradnje in odpravljanje napak</span>
       </h1>
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-        Every step I take building this 3-cloud lab manually from Day 1 forward — complete with commands, outputs, and the real troubleshooting incidents I hit along the way.
+        <span data-lang-only="en">Every step I take building this 3-cloud lab manually from Day 1 forward — complete with commands, outputs, and the real troubleshooting incidents I hit along the way.</span>
+        <span data-lang-only="sl">Vsak korak pri ročni gradnji tega laboratorija v treh oblakih od 1. dne naprej — skupaj z ukazi, izpisi in resničnimi zapleti, ki sem jih rešil na poti.</span>
       </p>
     </div>
 

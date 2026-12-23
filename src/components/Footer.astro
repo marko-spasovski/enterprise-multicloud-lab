@@ -20,12 +20,14 @@ import { CV_PROFILE } from '../data/cvData';
               {CV_PROFILE.name}
             </div>
             <div class="font-mono text-xs text-slate-500 dark:text-slate-400">
-              {CV_PROFILE.location}
+              <span data-lang-only="en">{CV_PROFILE.location}</span>
+              <span data-lang-only="sl">Maribor, Slovenija</span>
             </div>
           </div>
         </div>
         <p class="max-w-sm text-sm text-slate-600 dark:text-slate-400">
-          {CV_PROFILE.headline}. Learning day by day, documenting openly, and looking to join an IT or infrastructure team.
+          <span data-lang-only="en">{CV_PROFILE.headline}. Learning day by day, documenting openly, and looking to join an IT or infrastructure team.</span>
+          <span data-lang-only="sl">Mlajši sistemski administrator · Windows · Linux · Omrežja · Večoblačna infrastruktura. Učim se iz dneva v dan, javno dokumentiram delo in iščem priložnost v IT ali infrastrukturni ekipi.</span>
         </p>
         <div class="flex flex-wrap gap-3 font-mono text-xs">
           <a href={`mailto:${CV_PROFILE.email}`} class="text-orange-600 hover:underline dark:text-orange-200/90/90">
@@ -40,31 +42,58 @@ import { CV_PROFILE } from '../data/cvData';
 
       <div class="space-y-3">
         <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Navigation
+          <span data-lang-only="en">Navigation</span>
+          <span data-lang-only="sl">Navigacija</span>
         </h3>
         <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-          <li><a href="/" class="transition-colors hover:text-orange-600 dark:hover:text-orange-400">Home</a></li>
-          <li><a href="/architecture" class="transition-colors hover:text-orange-600 dark:hover:text-orange-400">Cloud Lab (Topology, Architecture &amp; Roadmap)</a></li>
-          <li><a href="/build-log" class="transition-colors hover:text-orange-600 dark:hover:text-orange-400">Build Log &amp; Troubleshooting Notes</a></li>
-          <li><a href="/cv" class="transition-colors hover:text-orange-600 dark:hover:text-orange-400">About &amp; CV</a></li>
+          <li>
+            <a href="/" class="transition-colors hover:text-orange-600 dark:hover:text-orange-400">
+              <span data-lang-only="en">Home</span>
+              <span data-lang-only="sl">Domov</span>
+            </a>
+          </li>
+          <li>
+            <a href="/architecture" class="transition-colors hover:text-orange-600 dark:hover:text-orange-400">
+              <span data-lang-only="en">Cloud Lab (Topology, Architecture &amp; Roadmap)</span>
+              <span data-lang-only="sl">Oblačni lab (Topologija, arhitektura in načrt)</span>
+            </a>
+          </li>
+          <li>
+            <a href="/build-log" class="transition-colors hover:text-orange-600 dark:hover:text-orange-400">
+              <span data-lang-only="en">Build Log &amp; Troubleshooting Notes</span>
+              <span data-lang-only="sl">Dnevnik gradnje in odpravljanje napak</span>
+            </a>
+          </li>
+          <li>
+            <a href="/cv" class="transition-colors hover:text-orange-600 dark:hover:text-orange-400">
+              <span data-lang-only="en">About &amp; CV</span>
+              <span data-lang-only="sl">O meni in življenjepis</span>
+            </a>
+          </li>
         </ul>
       </div>
 
       <div class="space-y-3">
         <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-          Active Lab Status
+          <span data-lang-only="en">Active Lab Status</span>
+          <span data-lang-only="sl">Status aktivnega laboratorija</span>
         </h3>
         <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-xs text-slate-600 dark:border-slate-800 dark:bg-[#060a12] dark:text-slate-400">
           <div class="flex justify-between py-0.5">
             <span>Status</span>
-            <span class="text-orange-600 dark:text-orange-200/90/90">{LAB_META.statusBadge}</span>
+            <span class="text-orange-600 dark:text-orange-200/90/90">
+              <span data-lang-only="en">{LAB_META.statusBadge}</span>
+              <span data-lang-only="sl">Aktivna gradnja · Dan {LAB_META.currentDay} / Plast 2</span>
+            </span>
           </div>
           <div class="flex justify-between py-0.5">
-            <span>Compute</span>
+            <span data-lang-only="en">Compute</span>
+            <span data-lang-only="sl">Viri</span>
             <span class="text-slate-900 dark:text-slate-200">20 vCPU · 96 GB RAM</span>
           </div>
           <div class="flex justify-between py-0.5">
-            <span>Last Updated</span>
+            <span data-lang-only="en">Last Updated</span>
+            <span data-lang-only="sl">Posodobljeno</span>
             <span class="text-slate-900 dark:text-slate-200">{LAB_META.lastUpdated}</span>
           </div>
           <div class="mt-2 border-t border-slate-200 pt-2 dark:border-slate-800">
@@ -82,8 +111,14 @@ import { CV_PROFILE } from '../data/cvData';
     </div>
 
     <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row dark:border-slate-800/80">
-      <p>© {new Date().getFullYear()} {CV_PROFILE.name}. All lab public IPs, credentials, and private keys redacted.</p>
-      <p class="font-mono">Built with Astro · React · Tailwind CSS · GitHub Pages</p>
+      <p>
+        <span data-lang-only="en">© {new Date().getFullYear()} {CV_PROFILE.name}. All lab public IPs, credentials, and private keys redacted.</span>
+        <span data-lang-only="sl">© {new Date().getFullYear()} {CV_PROFILE.name}. Vsi javni IP-ji, gesla in zasebni ključi laboratorija so odstranjeni.</span>
+      </p>
+      <p class="font-mono">
+        <span data-lang-only="en">Built with Astro · React · Tailwind CSS · GitHub Pages</span>
+        <span data-lang-only="sl">Zgrajeno z Astro · React · Tailwind CSS · GitHub Pages</span>
+      </p>
     </div>
   </div>
 </footer>

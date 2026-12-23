@@ -9,7 +9,7 @@
 
 This repository hosts the live architecture documentation, interactive multi-cloud topology explorer, troubleshooting postmortems, 102-topic curriculum tracker, and complete daily build logs for **`corp.slolearn.com`** — a hands-on enterprise lab spanning **Google Cloud (GCP)**, **Microsoft Azure**, and **Amazon Web Services (AWS)**.
 
-### Lab Highlights (Master Plan v2.0 · Active Build: Day 9 / Layer 2)
+### Lab Highlights (Master Plan v2.0 · Active Build: Day 10 / Layer 2)
 
 | Dimension | Specification |
 | :--- | :--- |
@@ -17,7 +17,7 @@ This repository hosts the live architecture documentation, interactive multi-clo
 | **Planned Fleet** | 17 VMs budgeted cleanly under 32 GB RAM per cloud host |
 | **Network Design** | Zero-overlap `10.10.0.0/16` supernet · 5 segmented VLANs · `/26` VLSM slices on VLAN 20 · WireGuard S2S Mesh (`10.99.0.0/24`) |
 | **Security Posture** | Default-Deny OPNsense 26.7 firewalls (`fw01`, `fw02`, `fw03`) with `!Corp_VLANs` isolation and Tier-0/1/2 separation |
-| **Current Live State** | Layer 0 & Layer 1 Done (`fw01` snapshotted `l1-v2-clean`) · Layer 2 In Progress (`fw02`, `dc01`, `dc02`, AD-integrated DNS, Reverse Zones, AGDLP, and 50/50 DHCP Failover verified) |
+| **Current Live State** | Layer 0 & Layer 1 Done (`fw01` snapshotted `l1-v2-clean`) · Layer 2 ~85% Done (`fw02` + `DHCRelay`, `dc01`/`dc02` + LDAPS `:636`, `ca01` Enterprise Root CA + `CorpWebServerSAN`, and `fs01` SMB/DFS/ABE/FSRM/VSS verified) |
 
 ---
 
@@ -25,16 +25,17 @@ This repository hosts the live architecture documentation, interactive multi-clo
 
 - **`/`** — Hero status, live lab Bento metrics, interactive **Multi-Cloud Topology & VLAN Explorer**, Layer 0–6 tracker, and featured troubleshooting wins
 - **`/architecture`** — Filterable **VLSM & VLAN Plan**, **17-VM Inventory & RAM Budget**, **Default-Deny Firewall Matrix**, and **AD / AGDLP / DNS / DHCP Failover** blueprint
-- **`/troubleshooting`** — Deep-dive postmortems from Days 1–9 (AD Replication `58`/`1722`/`1908` & missing IPv4 DNS on `InterfaceIndex 6`, OPNsense Floating Rule `*` WAN catch, `!Corp_VLANs` DNS block, Debian `ip addr flush`, and VLAN break-test ARP diagnostics)
-- **`/build-log`** — Complete, unedited daily lab logs (`day-01` through `day-09`) with syntax-highlighted commands, one-click copy, sidebar Table of Contents, and Prev/Next Day navigation
+- **`/troubleshooting`** — Deep-dive postmortems from Days 1–10 (AD CS `0x80072082` & `sconfig` Error `83`, `fw02` `OPT2` `configctl filter reload` & DFS ABE UAC token, AD Replication `58`/`1722`/`1908`, OPNsense Floating Rule `*` WAN catch, `!Corp_VLANs` DNS block, Debian `ip addr flush`, and VLAN break-test ARP diagnostics)
+- **`/build-log`** — Complete, unedited daily lab logs (`day-01` through `day-10`) with syntax-highlighted commands, one-click copy, sidebar Table of Contents, and Prev/Next Day navigation
 - **`/roadmap`** — Interactive filterable 102-topic study roadmap (`All` / `Core ★` / `Completed` / `Remaining`)
+- **Bilingual UI (`EN` / `SL`)** — Instant, persistent English / Slovenian language toggle across the entire site
 
 ---
 
 ## Tech Stack & Deployment
 
 - **Framework:** [Astro 5](https://astro.build) + [React 19](https://react.dev) + [Tailwind CSS v4](https://tailwindcss.com)
-- **Content:** Astro Content Collections (`src/content/build-log/day-01.md` – `day-09.md`)
+- **Content:** Astro Content Collections (`src/content/build-log/day-01.md` – `day-10.md`)
 - **Deployment:** Automated GitHub Pages deployment via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) (`withastro/action@v3` + `actions/deploy-pages@v4`) to custom domain `markospasovski.slolearn.com` (`public/CNAME`).
 
 ### Local Development

@@ -15,25 +15,30 @@ import {
   RAM_BUDGETS,
   type Status,
 } from '../data/labData';
+import { useLang, type Lang } from '../i18n/useLang';
+import { STATUS_LABELS, UI_TEXT } from '../i18n/translations';
 
-function StatusBadge({ status }: { status: Status }) {
+function StatusBadge({ status, lang }: { status: Status; lang: Lang }) {
+  const label = STATUS_LABELS[lang][status];
   if (status === 'Done') {
     return (
       <span className="inline-flex items-center gap-1 rounded-full border border-orange-500/30 bg-orange-600/10 px-2 py-0.5 font-mono text-[11px] font-medium text-orange-700 dark:text-orange-200/90">
         <CheckCircle2 className="h-3 w-3" />
-        Done
+        {label}
       </span>
     );
   }
   return (
     <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
       <CircleDashed className="h-3 w-3" />
-      Planned
+      {label}
     </span>
   );
 }
 
 export default function ArchitectureExplorer() {
+  const lang = useLang();
+  const t = UI_TEXT[lang];
   const [vlanCloud, setVlanCloud] = useState<string>('All');
   const [vmCloud, setVmCloud] = useState<string>('All');
   const [vmStatus, setVmStatus] = useState<string>('All');
@@ -69,13 +74,13 @@ export default function ArchitectureExplorer() {
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
               <Network className="h-3.5 w-3.5" />
-              03 · IP Addressing
+              {t.ipAddressingTag}
             </div>
             <h2 className="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">
-              VLSM Subnetting &amp; Zero-Overlap VLAN Plan
+              {t.vlsmTitle}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Supernet <code className="font-mono text-xs text-cyan-700 dark:text-cyan-300">10.10.0.0/16</code> split cleanly across GCP, Azure, and AWS. VLAN 20 uses <code className="font-mono text-xs text-orange-700 dark:text-orange-200/90">/26</code> VLSM slices (62 usable hosts each) so WireGuard routes cleanly without NAT overlap.
+              {t.vlsmDescBefore} <code className="font-mono text-xs text-cyan-700 dark:text-cyan-300">10.10.0.0/16</code> {t.vlsmDescMid} <code className="font-mono text-xs text-orange-700 dark:text-orange-200/90">/26</code> {t.vlsmDescAfter}
             </p>
           </div>
 
@@ -91,15 +96,15 @@ export default function ArchitectureExplorer() {
                     : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
                 }`}
               >
-                {cloud === 'All 3' ? 'Mesh' : cloud}
+                {cloud === 'All' ? t.filterAll : cloud === 'All 3' ? t.filterMesh : cloud}
               </button>
             ))}
           </div>
         </div>
 
         <div className="rounded-xl border border-cyan-500/25 bg-cyan-500/[0.06] px-4 py-3 font-mono text-xs text-slate-700 dark:text-slate-300">
-          <span className="font-semibold text-cyan-700 dark:text-cyan-400">VLSM Formula:</span>{' '}
-          Usable Hosts = 2^(32 − CIDR) − 2 ·{' '}
+          <span className="font-semibold text-cyan-700 dark:text-cyan-400">{t.vlsmFormulaLabel}</span>{' '}
+          {t.vlsmFormulaBody}{' '}
           <span className="text-slate-500 dark:text-slate-400">
             /24 = 254 · /25 = 126 · /26 = 62 (255.255.255.192) · /30 = 2 (255.255.255.252)
           </span>
@@ -110,14 +115,14 @@ export default function ArchitectureExplorer() {
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-[#0e1626] dark:text-slate-400">
-                  <th className="px-4 py-3">VLAN</th>
-                  <th className="px-4 py-3">Zone / Tier</th>
-                  <th className="px-4 py-3">Owner</th>
-                  <th className="px-4 py-3">Subnet (CIDR)</th>
-                  <th className="px-4 py-3">Mask</th>
-                  <th className="px-4 py-3">Gateway</th>
-                  <th className="px-4 py-3">Usable Range</th>
-                  <th className="px-4 py-3 text-right">Status</th>
+                  <th className="px-4 py-3">{t.colVlan}</th>
+                  <th className="px-4 py-3">{t.colZoneTier}</th>
+                  <th className="px-4 py-3">{t.colOwner}</th>
+                  <th className="px-4 py-3">{t.colSubnet}</th>
+                  <th className="px-4 py-3">{t.mask}</th>
+                  <th className="px-4 py-3">{t.gateway}</th>
+                  <th className="px-4 py-3">{t.colUsableRange}</th>
+                  <th className="px-4 py-3 text-right">{t.colStatus}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
@@ -149,7 +154,7 @@ export default function ArchitectureExplorer() {
                       {row.usableRange}
                     </td>
                     <td className="px-4 py-3 text-right whitespace-nowrap">
-                      <StatusBadge status={row.status} />
+                      <StatusBadge status={row.status} lang={lang} />
                     </td>
                   </tr>
                 ))}
@@ -165,13 +170,13 @@ export default function ArchitectureExplorer() {
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
               <Server className="h-3.5 w-3.5" />
-              04 · Fleet &amp; Capacity
+              {t.fleetCapacityTag}
             </div>
             <h2 className="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">
-              Complete 17-VM Inventory &amp; RAM Budget
+              {t.inventoryTitle}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Every planned and active VM across GCP, Azure, and AWS budgeted comfortably within each host's 32 GB physical RAM ceiling.
+              {t.inventoryDesc}
             </p>
           </div>
         </div>
@@ -227,13 +232,13 @@ export default function ArchitectureExplorer() {
                       : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
                   }`}
                 >
-                  {c}
+                  {c === 'All' ? t.filterAll : c}
                 </button>
               ))}
             </div>
 
             <div className="flex gap-1 border-l border-slate-200 pl-2 dark:border-slate-800">
-              {['All', 'Done', 'Planned'].map((s) => (
+              {(['All', 'Done', 'Planned'] as const).map((s) => (
                 <button
                   key={s}
                   type="button"
@@ -244,7 +249,7 @@ export default function ArchitectureExplorer() {
                       : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
                   }`}
                 >
-                  {s}
+                  {s === 'All' ? t.filterAll : STATUS_LABELS[lang][s]}
                 </button>
               ))}
             </div>
@@ -256,7 +261,7 @@ export default function ArchitectureExplorer() {
               type="text"
               value={vmQuery}
               onChange={(e) => setVmQuery(e.target.value)}
-              placeholder="Filter VM, IP, OS, service..."
+              placeholder={t.searchVmPlaceholder}
               className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 font-mono text-xs text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
             />
           </div>
@@ -268,13 +273,13 @@ export default function ArchitectureExplorer() {
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-[#0e1626] dark:text-slate-400">
-                  <th className="px-4 py-3">VM</th>
-                  <th className="px-4 py-3">Cloud</th>
-                  <th className="px-4 py-3">VLAN</th>
-                  <th className="px-4 py-3">IP Address</th>
-                  <th className="px-4 py-3">OS &amp; Sizing</th>
-                  <th className="px-4 py-3">Primary Services</th>
-                  <th className="px-4 py-3 text-right">Status</th>
+                  <th className="px-4 py-3">{t.colVm}</th>
+                  <th className="px-4 py-3">{t.colCloud}</th>
+                  <th className="px-4 py-3">{t.colVlan}</th>
+                  <th className="px-4 py-3">{t.colIp}</th>
+                  <th className="px-4 py-3">{t.colOsSizing}</th>
+                  <th className="px-4 py-3">{t.colPrimaryServices}</th>
+                  <th className="px-4 py-3 text-right">{t.colStatus}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
@@ -305,14 +310,14 @@ export default function ArchitectureExplorer() {
                       {vm.services}
                     </td>
                     <td className="px-4 py-3 text-right whitespace-nowrap">
-                      <StatusBadge status={vm.status} />
+                      <StatusBadge status={vm.status} lang={lang} />
                     </td>
                   </tr>
                 ))}
                 {filteredVms.length === 0 && (
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center font-mono text-xs text-slate-500">
-                      No VMs matched your current filter.
+                      {t.noVmsMatched}
                     </td>
                   </tr>
                 )}
@@ -328,13 +333,13 @@ export default function ArchitectureExplorer() {
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-rose-600 dark:text-rose-400">
               <ShieldAlert className="h-3.5 w-3.5" />
-              05 · Zero-Trust Segmentation
+              {t.firewallTag}
             </div>
             <h2 className="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">
-              Default-Deny Firewall Matrix (`fw01`, `fw02`, `fw03`)
+              {t.firewallTitle}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Golden Rule across all 3 OPNsense firewalls: <strong>everything not explicitly allowed below is DENIED and LOGGED.</strong>
+              {t.firewallDescPre} <strong>{t.firewallDescStrong}</strong>
             </p>
           </div>
 
@@ -350,7 +355,7 @@ export default function ArchitectureExplorer() {
                     : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
                 }`}
               >
-                {z}
+                {t.fwZones[z] ?? z}
               </button>
             ))}
           </div>
@@ -361,11 +366,11 @@ export default function ArchitectureExplorer() {
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-[#0e1626] dark:text-slate-400">
-                  <th className="px-4 py-3">Source Zone</th>
-                  <th className="px-4 py-3">Destination Zone</th>
-                  <th className="px-4 py-3">Ports / Protocols</th>
-                  <th className="px-4 py-3">Policy</th>
-                  <th className="px-4 py-3">Purpose</th>
+                  <th className="px-4 py-3">{t.colSourceZone}</th>
+                  <th className="px-4 py-3">{t.colDestZone}</th>
+                  <th className="px-4 py-3">{t.colPortsProto}</th>
+                  <th className="px-4 py-3">{t.colPolicy}</th>
+                  <th className="px-4 py-3">{t.colPurpose}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
@@ -390,11 +395,11 @@ export default function ArchitectureExplorer() {
                     <td className="px-4 py-3 whitespace-nowrap">
                       {r.action === 'RESTRICTED' ? (
                         <span className="rounded-full border border-rose-500/35 bg-rose-500/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-rose-700 dark:text-rose-300">
-                          DMZ ISOLATION
+                          {t.policyDmz}
                         </span>
                       ) : (
                         <span className="rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-orange-700 dark:text-orange-200/90">
-                          PASS
+                          {t.policyPass}
                         </span>
                       )}
                     </td>

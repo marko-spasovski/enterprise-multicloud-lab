@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Check, Copy, Terminal, ArrowUpRight, AlertTriangle } from 'lucide-react';
 import { TROUBLESHOOTING_CASES } from '../data/troubleshootingData';
+import { useLang } from '../i18n/useLang';
+import { UI_TEXT } from '../i18n/translations';
 
 const CATEGORIES = [
   'All',
@@ -11,6 +13,8 @@ const CATEGORIES = [
 ] as const;
 
 export default function TroubleshootingList() {
+  const lang = useLang();
+  const t = UI_TEXT[lang];
   const [category, setCategory] = useState<string>('All');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -48,7 +52,7 @@ export default function TroubleshootingList() {
                   : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
               }`}
             >
-              <span>{cat}</span>
+              <span>{t.categories[cat] ?? cat}</span>
               <span
                 className={`rounded px-1.5 py-0.5 text-[10px] ${
                   category === cat
@@ -75,12 +79,12 @@ export default function TroubleshootingList() {
             <div className="flex flex-col justify-between gap-3 border-b border-slate-200 bg-slate-50/80 px-5 py-4 sm:flex-row sm:items-center sm:px-6 dark:border-slate-800/80 dark:bg-[#0e1626]">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                 <span className="rounded-md bg-orange-600/10 px-2 py-0.5 font-semibold text-orange-700 dark:text-orange-200/90">
-                  Day {c.day} · {c.date}
+                  {t.dayLabel(c.day)} · {c.date}
                 </span>
                 <span className="rounded-md bg-slate-200/70 px-2 py-0.5 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                   {c.cloud}
                 </span>
-                <span className="text-slate-500 dark:text-slate-400">{c.category}</span>
+                <span className="text-slate-500 dark:text-slate-400">{t.categories[c.category] ?? c.category}</span>
               </div>
 
               <div className="flex items-center gap-3">
@@ -94,13 +98,13 @@ export default function TroubleshootingList() {
                   }`}
                 >
                   <AlertTriangle className="h-3 w-3" />
-                  {c.severity}
+                  {t.severities[c.severity] ?? c.severity}
                 </span>
                 <a
                   href={`/build-log/${c.daySlug}`}
                   className="inline-flex items-center gap-1 font-mono text-xs font-medium text-cyan-700 hover:underline dark:text-cyan-400"
                 >
-                  Full Day {c.day} Log
+                  {t.fullDayLog(c.day)}
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -115,7 +119,7 @@ export default function TroubleshootingList() {
               <div className="mt-5 grid gap-4 md:grid-cols-3">
                 <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#080d17]">
                   <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">
-                    01 · Symptom
+                    {t.symptomLabel}
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                     {c.symptom}
@@ -124,7 +128,7 @@ export default function TroubleshootingList() {
 
                 <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#080d17]">
                   <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                    02 · Root Cause
+                    {t.rootCauseLabel}
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                     {c.rootCause}
@@ -133,7 +137,7 @@ export default function TroubleshootingList() {
 
                 <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#080d17]">
                   <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-orange-600 dark:text-orange-200/90/90">
-                    03 · Verified Fix
+                    {t.verifiedFixLabel}
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                     {c.resolution}
@@ -146,7 +150,7 @@ export default function TroubleshootingList() {
                 <div className="flex items-center justify-between border-b border-slate-800 bg-[#0d1422] px-4 py-2 font-mono text-[11px] text-slate-400">
                   <span className="inline-flex items-center gap-1.5">
                     <Terminal className="h-3.5 w-3.5 text-orange-400" />
-                    Diagnostic Evidence &amp; Fix ({c.snippetLang})
+                    {t.diagnosticEvidence(c.snippetLang)}
                   </span>
                   <button
                     type="button"
@@ -156,12 +160,12 @@ export default function TroubleshootingList() {
                     {copiedId === c.id ? (
                       <>
                         <Check className="h-3 w-3 text-orange-400" />
-                        Copied
+                        {t.copied}
                       </>
                     ) : (
                       <>
                         <Copy className="h-3 w-3" />
-                        Copy
+                        {t.copy}
                       </>
                     )}
                   </button>
@@ -174,7 +178,7 @@ export default function TroubleshootingList() {
               {/* Takeaway & Tags */}
               <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-orange-500/25 bg-orange-600/[0.06] px-4 py-3 sm:flex-row sm:items-center">
                 <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                  <strong className="font-mono text-orange-700 dark:text-orange-200/90/90">TAKEAWAY: </strong>
+                  <strong className="font-mono text-orange-700 dark:text-orange-200/90/90">{t.takeaway} </strong>
                   {c.takeaway}
                 </p>
               </div>

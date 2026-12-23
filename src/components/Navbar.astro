@@ -1,15 +1,16 @@
 ---
 import ThemeToggle from './ThemeToggle';
+import LanguageToggle from './LanguageToggle';
 import { LAB_META } from '../data/labData';
 import { CV_PROFILE } from '../data/cvData';
 
 const pathname = Astro.url.pathname;
 
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/architecture', label: 'Cloud Lab' },
-  { href: '/build-log', label: 'Build Log' },
-  { href: '/cv', label: 'About & CV' },
+  { href: '/', en: 'Home', sl: 'Domov' },
+  { href: '/architecture', en: 'Cloud Lab', sl: 'Oblačni lab' },
+  { href: '/build-log', en: 'Build Log', sl: 'Dnevnik gradnje' },
+  { href: '/cv', en: 'About & CV', sl: 'O meni in CV' },
 ];
 
 const isActive = (href: string) => {
@@ -61,7 +62,8 @@ const isActive = (href: string) => {
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white',
             ]}
           >
-            {link.label}
+            <span data-lang-only="en">{link.en}</span>
+            <span data-lang-only="sl">{link.sl}</span>
           </a>
         );
       })}
@@ -90,6 +92,7 @@ const isActive = (href: string) => {
         GitHub
       </a>
 
+      <LanguageToggle client:load />
       <ThemeToggle client:load />
 
       <!-- Mobile menu toggle -->
@@ -122,7 +125,8 @@ const isActive = (href: string) => {
                 : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
             ]}
           >
-            {link.label}
+            <span data-lang-only="en">{link.en}</span>
+            <span data-lang-only="sl">{link.sl}</span>
           </a>
         );
       })}

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { BookOpen, Wrench } from 'lucide-react';
 import TroubleshootingList from './TroubleshootingList';
 import { TROUBLESHOOTING_CASES } from '../data/troubleshootingData';
+import { useLang } from '../i18n/useLang';
+import { UI_TEXT } from '../i18n/translations';
 
 export interface BuildLogSummary {
   id: string;
@@ -15,6 +17,8 @@ export interface BuildLogSummary {
 }
 
 export default function BuildLogHub({ entries }: { entries: BuildLogSummary[] }) {
+  const lang = useLang();
+  const t = UI_TEXT[lang];
   const [tab, setTab] = useState<'logs' | 'troubleshooting'>('logs');
 
   useEffect(() => {
@@ -57,7 +61,7 @@ export default function BuildLogHub({ entries }: { entries: BuildLogSummary[] })
           }`}
         >
           <BookOpen className="h-3.5 w-3.5" />
-          Daily Build Notes (Day 1 → Day {entries.length})
+          {t.dailyBuildNotesTab(entries.length)}
         </button>
 
         <button
@@ -73,27 +77,27 @@ export default function BuildLogHub({ entries }: { entries: BuildLogSummary[] })
           }`}
         >
           <Wrench className="h-3.5 w-3.5" />
-          Troubleshooting Notes ({TROUBLESHOOTING_CASES.length})
+          {t.troubleshootingTab(TROUBLESHOOTING_CASES.length)}
         </button>
       </div>
 
       {tab === 'logs' ? (
         <div className="space-y-6">
-          {/* Quick Jump Strip (Day 01 -> Day 09) */}
+          {/* Quick Jump Strip */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 font-mono text-xs text-slate-500">Jump to:</span>
+            <span className="mr-1 font-mono text-xs text-slate-500">{t.jumpTo}</span>
             {entries.map((entry) => (
               <a
                 key={entry.id}
                 href={`/build-log/${entry.id}`}
                 className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 transition-colors hover:border-orange-500/35 hover:text-orange-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-orange-500/35 dark:hover:text-orange-400"
               >
-                Day {String(entry.day).padStart(2, '0')}
+                {t.dayPad(entry.day)}
               </a>
             ))}
           </div>
 
-          {/* Chronological Cards (Day 1 -> Day 9) */}
+          {/* Chronological Cards */}
           <div className="space-y-4">
             {entries.map((entry) => (
               <a
@@ -104,7 +108,7 @@ export default function BuildLogHub({ entries }: { entries: BuildLogSummary[] })
                 <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                     <span className="rounded-lg border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-bold text-orange-700 dark:text-orange-200/90">
-                      DAY {String(entry.day).padStart(2, '0')}
+                      {t.dayUpperPad(entry.day)}
                     </span>
                     <span className="text-slate-500 dark:text-slate-400">{entry.date}</span>
                     <span className="text-slate-300 dark:text-slate-700">·</span>
@@ -117,7 +121,7 @@ export default function BuildLogHub({ entries }: { entries: BuildLogSummary[] })
                   </div>
 
                   <span className="font-mono text-xs font-medium text-orange-600 transition-transform group-hover:translate-x-1 dark:text-orange-200/90/90">
-                    Read Day {String(entry.day).padStart(2, '0')} →
+                    {t.readDay(entry.day)}
                   </span>
                 </div>
 

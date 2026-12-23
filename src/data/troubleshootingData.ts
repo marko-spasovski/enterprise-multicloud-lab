@@ -18,6 +18,64 @@ export interface TroubleshootingCase {
 
 export const TROUBLESHOOTING_CASES: TroubleshootingCase[] = [
   {
+    id: 'adcs-0x80072082-sconfig-83-and-ps-tokenizer',
+    day: 10,
+    daySlug: 'day-10',
+    date: '2026-12-23',
+    cloud: 'Azure',
+    severity: 'Critical',
+    category: 'Active Directory',
+    title: 'AD CS Server Core Deployment: sconfig Error 83, 0x80072082 (Enterprise Admins) & PowerShell -ca.cert Quirk',
+    symptom:
+      'Deploying ca01 (Windows Server 2025 Core) hit three sequential blockers: sconfig failed setting static IP with WMI code 83 (ReleaseDHCPLease), Install-AdcsCertificationAuthority threw 0x80072082 (ERROR_DS_RANGE_CONSTRAINT), and certutil -ca.cert rejected arguments as "too many arguments, 1 needed".',
+    rootCause:
+      '(1) VLAN 10 has no DHCP server, so sconfig aborted trying to release a non-existent APIPA lease. (2) Installing an Enterprise CA writes to AD\'s Forest Configuration partition, requiring Enterprise Admins (CORP\\Administrator) rather than local/Domain Admin tokens. (3) PowerShell 5.1 splits unquoted flags containing a dot (-ca.cert -> -ca + .cert).',
+    resolution:
+      'Assigned static IP/DNS via New-NetIPAddress & Set-DnsClientServerAddress (-InterfaceIndex 5), signed in explicitly as CORP\\Administrator (verified via whoami /groups), installed EnterpriseRootCA cleanly, and quoted certutil "-ca.cert" to export DER + PEM certs. Auto-enrollment immediately activated LDAPS :636 on both DCs.',
+    takeaway:
+      'On headless Server Core, bypass sconfig WMI quirks with native NetTCPIP cmdlets, always verify Enterprise Admins membership before Enterprise CA setup, and quote dotted CLI flags in PowerShell 5.1.',
+    diagnosticSnippet: `# 1. Bypass sconfig WMI Error 83 on static-only VLAN 10:
+New-NetIPAddress -InterfaceIndex 5 -IPAddress 10.10.10.12 -PrefixLength 24 -DefaultGateway 10.10.10.1
+Set-DnsClientServerAddress -InterfaceIndex 5 -ServerAddresses 10.10.10.10,10.10.10.11
+
+# 2. Verify Enterprise Admins before Install-AdcsCertificationAuthority (fixes 0x80072082):
+whoami && whoami /groups | findstr /i "Enterprise"
+
+# 3. Quote dotted flag in PowerShell 5.1 & verify LDAPS :636:
+certutil "-ca.cert" C:\\corp-root-ca.cer && certutil -encode C:\\corp-root-ca.cer C:\\corp-root-ca.crt
+Test-NetConnection -ComputerName 10.10.10.10 -Port 636   # TcpTestSucceeded : True`,
+    snippetLang: 'powershell',
+    tags: ['AD CS', 'PKI', 'Error 0x80072082', 'sconfig Error 83', 'LDAPS 636'],
+  },
+  {
+    id: 'fw02-opt2-filter-reload-and-dfs-abe-uac',
+    day: 10,
+    daySlug: 'day-10',
+    date: '2026-12-23',
+    cloud: 'Azure',
+    severity: 'High',
+    category: 'Firewall / Security',
+    title: 'fw02 OPT2 Default-Deny DNS Block (configctl filter reload) & DFS ABE UAC Filtered Admin Token',
+    symptom:
+      'After adding OPT2 -> VLAN10_Identity (AD_Core_Ports) rules on fw02, fs01 (10.10.20.66) timed out on nslookup with OPNsense Live View logging OPT2 UDP :53 blocks. Later, opening \\\\corp.slolearn.com\\Shares in File Explorer as CORP\\adm-marko showed zero folders after enabling DFS ABE.',
+    rootCause:
+      '(1) New OPNsense 26.7 aliases and OPT2 rules required an explicit pf filter reload to compile into the active kernel ruleset (and ICMP ping remained intentionally blocked by Default-Deny). (2) Under Windows UAC, File Explorer runs with an un-elevated filtered token that strips the Domain Admins SID—causing DFS ABE to hide folders.',
+    resolution:
+      'Ran configctl filter reload + pfctl -nf /tmp/rules.debug on fw02 shell (immediately passing DNS :53 and LDAP :389 from fs01), and verified DFS ABE live by running dir \\\\corp.slolearn.com\\Shares in an elevated Admin PowerShell (instantly displaying IT, HR, and Public).',
+    takeaway:
+      'Inspect /tmp/rules.debug and run configctl filter reload whenever OPNsense UI rules disagree with Live View—and remember UAC strips Domain Admins inside File Explorer when testing DFS ABE.',
+    diagnosticSnippet: `# 1. On fw02 OPNsense shell — force reload & inspect compiled pf rules:
+configctl filter reload
+pfctl -nf /tmp/rules.debug
+grep -i "VLAN10_Identity" /tmp/rules.debug
+
+# 2. On fs01 — verify allowed TCP/UDP ports (ICMP stays blocked!) & elevated DFS ABE:
+Test-NetConnection -ComputerName 10.10.10.10 -Port 389   # TcpTestSucceeded : True
+dir \\\\corp.slolearn.com\\Shares                           # IT, HR, Public visible when elevated!`,
+    snippetLang: 'sh',
+    tags: ['OPNsense 26.7', 'pf', 'configctl', 'DFS ABE', 'UAC'],
+  },
+  {
     id: 'ad-replication-58-1722-1908',
     day: 9,
     daySlug: 'day-09',

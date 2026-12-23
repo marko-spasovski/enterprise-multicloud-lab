@@ -143,9 +143,9 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Diagnosed WAN /30 conflicts, VLAN 99 ARP break-tests, and firewall Live View packet drops.',
   },
   {
-    id: 23, layer: 'Layer 1', section: 'Virtual Switching, Routing & Firewall', core: false, completed: true, completedRef: 'Day 9',
+    id: 23, layer: 'Layer 1', section: 'Virtual Switching, Routing & Firewall', core: false, completed: true, completedRef: 'Day 9–10',
     title: 'DHCP (Scopes, Leases, Reservations, Relay/IP Helper)',
-    detail: 'Built VLAN 30 Workstations scope on Windows DHCP with 50/50 failover (fw02 DHCP Relay next).',
+    detail: 'Built VLAN 30 Workstations scope on Windows DHCP with 50/50 failover and enabled OPNsense DHCRelay on fw02 OPT3.',
   },
   {
     id: 24, layer: 'Layer 1', section: 'Virtual Switching, Routing & Firewall', core: false, completed: false,
@@ -205,9 +205,9 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Ticket auth, NTP/W32Time skew enforcement (<5 min), and Service Principal Names for IIS SSO.',
   },
   {
-    id: 35, layer: 'Layer 2', section: 'Active Directory, DNS & DHCP', core: true, completed: false,
+    id: 35, layer: 'Layer 2', section: 'Active Directory, DNS & DHCP', core: true, completed: true, completedRef: 'Day 10',
     title: 'LDAP & LDAPS (Ports 389 / 636) + LDAP Filters',
-    detail: 'Enable LDAPS :636 via ca01 certs; master LDAP_MATCHING_RULE_IN_CHAIN and enabled-user filters.',
+    detail: 'Auto-enrolled DC certs via ca01 unlocking live LDAPS :636 on both dc01 & dc02 (verified via Test-NetConnection).',
   },
   {
     id: 36, layer: 'Layer 2', section: 'Active Directory, DNS & DHCP', core: true, completed: true, completedRef: 'Day 9',
@@ -225,9 +225,9 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Remote Windows fleet management and structured patch rings.',
   },
   {
-    id: 39, layer: 'Layer 2', section: 'Internal PKI (ca01)', core: true, completed: false,
+    id: 39, layer: 'Layer 2', section: 'Internal PKI (ca01)', core: true, completed: true, completedRef: 'Day 10',
     title: 'AD CS (Enterprise Issuing CA)',
-    detail: 'Deploy ca01, configure WebServer cert template, and auto-push Root CA trust via GPO & Linux CA store.',
+    detail: 'Deployed ca01 (Corp-Slolearn-CA, RSA-4096/SHA-256), published CorpWebServerSAN via remote RSAT, verified AD Root auto-trust & exported PEM cert.',
   },
   {
     id: 40, layer: 'Layer 2', section: 'Internal PKI (ca01)', core: true, completed: false,
@@ -235,19 +235,19 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Issue multi-SAN TLS certificates for internal HTTPS URLs verified via openssl verify & curl -v (no -k).',
   },
   {
-    id: 41, layer: 'Layer 2', section: 'Windows File Server (fs01)', core: true, completed: false,
+    id: 41, layer: 'Layer 2', section: 'Windows File Server (fs01)', core: true, completed: true, completedRef: 'Day 10',
     title: 'Windows File Server & SMB (445)',
-    detail: 'Dedicated file server enforcing AGDLP DL-Share-*-RW/RO groups and least-privilege NTFS ACLs.',
+    detail: 'Dedicated fs01 enforcing AGDLP DL-Share-*-RW Modify NTFS ACLs with Share Authenticated Users Change+Read.',
   },
   {
-    id: 42, layer: 'Layer 2', section: 'Windows File Server (fs01)', core: false, completed: false,
+    id: 42, layer: 'Layer 2', section: 'Windows File Server (fs01)', core: false, completed: true, completedRef: 'Day 10',
     title: 'DFS Namespaces (\\\\corp.slolearn.com\\Shares) & DFS-R',
-    detail: 'Unified corporate share namespace decoupled from underlying server hostnames.',
+    detail: 'Deployed domain-based DFS Namespace \\\\corp.slolearn.com\\Shares (Win 2008 mode) unifying IT, HR, and Public targets.',
   },
   {
-    id: 43, layer: 'Layer 2', section: 'Windows File Server (fs01)', core: false, completed: false,
+    id: 43, layer: 'Layer 2', section: 'Windows File Server (fs01)', core: false, completed: true, completedRef: 'Day 10',
     title: 'Access-Based Enumeration (ABE), FSRM & Volume Shadow Copies (VSS)',
-    detail: 'Hide unauthorized folders, enforce quotas/ransomware screening, and verify Previous Versions recovery.',
+    detail: 'Enabled SMB + DFS ABE (verified UAC token filtering), 100 MB Public hard quota, active ransomware file screening, and VSS shadow copies.',
   },
 
   // ================= LAYER 3 (18 items, 13 ★) =================

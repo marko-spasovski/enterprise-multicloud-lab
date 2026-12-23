@@ -11,13 +11,16 @@ import {
   ArrowRightLeft,
 } from 'lucide-react';
 import { CLOUD_NODES, type CloudHost, type Status } from '../data/labData';
+import { useLang, type Lang } from '../i18n/useLang';
+import { STATUS_LABELS, UI_TEXT } from '../i18n/translations';
 
-function StatusPill({ status }: { status: Status }) {
+function StatusPill({ status, lang }: { status: Status; lang: Lang }) {
+  const label = STATUS_LABELS[lang][status];
   if (status === 'Done') {
     return (
       <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-orange-700 dark:text-orange-200/90">
         <CheckCircle2 className="h-3 w-3" />
-        Done
+        {label}
       </span>
     );
   }
@@ -28,14 +31,14 @@ function StatusPill({ status }: { status: Status }) {
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75"></span>
           <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-500"></span>
         </span>
-        In Progress
+        {label}
       </span>
     );
   }
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-400">
       <CircleDashed className="h-3 w-3" />
-      Planned
+      {label}
     </span>
   );
 }
@@ -55,6 +58,8 @@ const NODE_BADGE: Record<CloudHost['id'], string> = {
 };
 
 export default function TopologyExplorer() {
+  const lang = useLang();
+  const t = UI_TEXT[lang];
   const [selectedId, setSelectedId] = useState<CloudHost['id']>('azure');
   const active = CLOUD_NODES.find((c) => c.id === selectedId) ?? CLOUD_NODES[0];
 
@@ -88,7 +93,7 @@ export default function TopologyExplorer() {
                     )}
                     {node.id === 'wireguard' ? 'WG Mesh' : node.id.toUpperCase()}
                   </span>
-                  <StatusPill status={node.status} />
+                  <StatusPill status={node.status} lang={lang} />
                 </div>
 
                 <h3 className="mt-3 font-display text-base font-bold text-slate-900 dark:text-white">
@@ -113,11 +118,11 @@ export default function TopologyExplorer() {
               <div className="mt-2.5 flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-slate-400">
                 <span>
                   {node.id === 'wireguard'
-                    ? `${node.vms.length} Mesh Peers`
-                    : `${doneCount}/${node.vms.length} VMs Built`}
+                    ? t.meshPeers(node.vms.length)
+                    : t.vmsBuilt(doneCount, node.vms.length)}
                 </span>
                 <span className="text-orange-600 opacity-80 transition-transform group-hover:translate-x-0.5 dark:text-orange-200/90/90">
-                  {isSelected ? 'Viewing' : 'Inspect →'}
+                  {isSelected ? t.viewing : t.inspect}
                 </span>
               </div>
             </button>
@@ -134,7 +139,7 @@ export default function TopologyExplorer() {
               <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
                 {active.cloud} — <span className="font-mono text-orange-600 dark:text-orange-200/90/90">{active.name}</span>
               </h3>
-              <StatusPill status={active.status} />
+              <StatusPill status={active.status} lang={lang} />
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400">
               {active.region} · {active.assignedLayers}
@@ -159,7 +164,7 @@ export default function TopologyExplorer() {
             <Cpu className="mt-0.5 h-4 w-4 shrink-0 text-orange-400/90" />
             <div>
               <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
-                Compute &amp; Hypervisor
+                {t.computeHypervisor}
               </div>
               <div className="mt-0.5 text-sm font-medium text-slate-900 dark:text-slate-100">
                 {active.instanceType}
@@ -174,7 +179,7 @@ export default function TopologyExplorer() {
             <Network className="mt-0.5 h-4 w-4 shrink-0 text-cyan-500" />
             <div>
               <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
-                WAN Transit / Overlay
+                {t.wanTransitOverlay}
               </div>
               <div className="mt-0.5 font-mono text-xs font-medium text-slate-900 dark:text-slate-100">
                 {active.wanLink}
@@ -189,7 +194,7 @@ export default function TopologyExplorer() {
             <HardDrive className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
             <div className="w-full">
               <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-slate-500">
-                <span>{active.ramMaxGb > 0 ? 'Planned RAM Budget' : 'Operational Note'}</span>
+                <span>{active.ramMaxGb > 0 ? t.plannedRamBudget : t.operationalNote}</span>
                 {active.ramMaxGb > 0 && (
                   <span className="text-slate-700 dark:text-slate-300">
                     {active.ramUsedGb} / {active.ramMaxGb} GB
@@ -219,9 +224,9 @@ export default function TopologyExplorer() {
         <div className="border-b border-slate-200 px-5 py-4 sm:px-6 dark:border-slate-800/80">
           <div className="mb-3 flex items-center justify-between">
             <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Routed VLANs &amp; VLSM Subnets ({active.vlans.length})
+              {t.routedVlans(active.vlans.length)}
             </h4>
-            <span className="font-mono text-[11px] text-slate-500">Zero-Overlap Supernet: 10.10.0.0/16</span>
+            <span className="font-mono text-[11px] text-slate-500">{t.zeroOverlapSupernet}</span>
           </div>
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {active.vlans.map((vlan) => (
@@ -233,26 +238,26 @@ export default function TopologyExplorer() {
                   <span className="font-mono text-xs font-bold text-cyan-700 dark:text-cyan-400">
                     {vlan.id} · {vlan.tier}
                   </span>
-                  <StatusPill status={vlan.status} />
+                  <StatusPill status={vlan.status} lang={lang} />
                 </div>
                 <div className="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">
                   {vlan.name}
                 </div>
                 <div className="mt-2.5 space-y-1 font-mono text-xs text-slate-600 dark:text-slate-400">
                   <div className="flex justify-between">
-                    <span className="text-slate-500">CIDR</span>
+                    <span className="text-slate-500">{t.cidr}</span>
                     <span className="font-semibold text-slate-900 dark:text-slate-200">{vlan.cidr}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Gateway</span>
+                    <span className="text-slate-500">{t.gateway}</span>
                     <span className="text-orange-700 dark:text-orange-200/90/90">{vlan.gateway}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Mask</span>
+                    <span className="text-slate-500">{t.mask}</span>
                     <span>{vlan.mask}</span>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <span className="text-slate-500">Usable</span>
+                    <span className="text-slate-500">{t.usable}</span>
                     <span className="text-right">{vlan.usableRange}</span>
                   </div>
                 </div>
@@ -266,19 +271,19 @@ export default function TopologyExplorer() {
           <div className="mb-3 flex items-center gap-2">
             <Server className="h-4 w-4 text-orange-400/90" />
             <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {active.id === 'wireguard' ? 'WireGuard Mesh Peers' : 'Hosted Virtual Machines'} ({active.vms.length})
+              {active.id === 'wireguard' ? t.wgMeshPeers : t.hostedVms} ({active.vms.length})
             </h4>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                  <th className="py-2.5 pr-4">Node</th>
-                  <th className="py-2.5 pr-4">VLAN</th>
-                  <th className="py-2.5 pr-4">IP Address</th>
-                  <th className="py-2.5 pr-4">OS / Specs</th>
-                  <th className="py-2.5 pr-4">Primary Role</th>
-                  <th className="py-2.5 text-right">Status</th>
+                  <th className="py-2.5 pr-4">{t.colNode}</th>
+                  <th className="py-2.5 pr-4">{t.colVlan}</th>
+                  <th className="py-2.5 pr-4">{t.colIp}</th>
+                  <th className="py-2.5 pr-4">{t.colOsSpecs}</th>
+                  <th className="py-2.5 pr-4">{t.colPrimaryRole}</th>
+                  <th className="py-2.5 text-right">{t.colStatus}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
@@ -304,7 +309,7 @@ export default function TopologyExplorer() {
                       {vm.role}
                     </td>
                     <td className="py-3 text-right whitespace-nowrap">
-                      <StatusPill status={vm.status} />
+                      <StatusPill status={vm.status} lang={lang} />
                     </td>
                   </tr>
                 ))}

@@ -104,11 +104,12 @@ export const CV_SKILLS: SkillGroup[] = [
     items: [
       'Windows Server 2025',
       'Active Directory (AD DS, OU/AGDLP)',
+      'AD CS / Internal PKI & LDAPS :636',
+      'DFS, ABE, FSRM & VSS File Services',
       'Group Policy (GPO)',
       'DNS & DHCP Failover',
       'Linux (Ubuntu, Debian, RHEL)',
       'Help Desk & SAP Support',
-      'Workstation Setup & Hardware Repair',
     ],
   },
   {
@@ -155,25 +156,25 @@ export const ACTIVE_PROJECT = {
   id: 'enterprise-multicloud-lab',
   title: 'Enterprise Multi-Cloud Lab (corp.slolearn.com)',
   subtitle: 'Active Hands-On Build · GCP + Azure + AWS · Manually Built & Publicly Documented',
-  badge: 'Active Build · Day 9 / Layer 2',
+  badge: 'Active Build · Day 10 / Layer 2',
   summary:
-    'A production-style corporate infrastructure environment spanning GCP, Azure, and AWS — built manually from bare hypervisors and 802.1Q VLANs through Default-Deny OPNsense firewalls, dual-DC Active Directory, DNS, DHCP Failover, and upcoming Linux/PKI/SIEM layers.',
+    'A production-style corporate infrastructure environment spanning GCP, Azure, and AWS — built manually from bare hypervisors and 802.1Q VLANs through Default-Deny OPNsense firewalls, dual-DC Active Directory, Internal PKI (AD CS + LDAPS :636), DFS/ABE/FSRM File Server, and upcoming Linux/SIEM layers.',
   bullets: [
     {
       lead: 'Zero-overlap multi-cloud networking:',
-      text: 'Designed a 10.10.0.0/16 supernet with /26 VLSM subnetting across 3 clouds, 5 segmented VLANs, and three Default-Deny OPNsense 26.7 firewalls.',
+      text: 'Designed a 10.10.0.0/16 supernet with /26 VLSM subnetting across 3 clouds, 5 segmented VLANs, and Default-Deny OPNsense 26.7 firewalls with DHCRelay.',
     },
     {
       lead: 'Nested hypervisors across 3 clouds:',
       text: 'Provisioned hosts on GCP (Proxmox VE), Azure (Windows Server 2025 Hyper-V), and AWS (Proxmox VE) with strict credit-saving shutdown habits.',
     },
     {
-      lead: 'Redundant Windows Core (Active Directory):',
-      text: 'Deployed dc01 (GUI) + dc02 (Server Core) with AD-integrated DNS, Reverse Lookup Zones, OU/AGDLP nesting, and 50/50 DHCP Failover.',
+      lead: 'Redundant Windows Core, PKI & File Services:',
+      text: 'Deployed dc01 + dc02 (AD DS, DNS, 50/50 DHCP Failover), ca01 (AD CS Enterprise Root CA + LDAPS :636 + Multi-SAN template), and fs01 (SMB/AGDLP, DFS, ABE, FSRM, VSS).',
     },
     {
       lead: 'Public step-by-step documentation:',
-      text: 'Logged every command, break-test, and real debugging incident (AD Replication 58/1722/1908, Floating Rule WAN catch, VLAN ARP diagnostics) so anyone can follow along.',
+      text: 'Logged every command, break-test, and real debugging incident (AD Replication 58/1722/1908, AD CS 0x80072082, OPNsense pf reload & WAN catch, DFS ABE UAC token) so anyone can follow along.',
     },
   ],
   tech: [
@@ -185,7 +186,8 @@ export const ACTIVE_PROJECT = {
     'OPNsense 26.7',
     'Windows Server 2025',
     'Active Directory',
-    'DNS & DHCP Failover',
+    'AD CS / PKI & LDAPS',
+    'DFS / ABE / FSRM / VSS',
     'VLSM / 802.1Q',
     'WireGuard',
     'Linux',

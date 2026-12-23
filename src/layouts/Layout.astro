@@ -38,18 +38,22 @@ const fullTitle = title.includes(LAB_META.owner) ? title : `${title} · ${LAB_ME
       rel="stylesheet"
     />
 
-    <!-- Prevent dark/light flash before hydration (Dark-first default) -->
+    <!-- Prevent dark/light & language flash before hydration -->
     <script is:inline>
       (() => {
         try {
-          const saved = localStorage.getItem('theme');
-          if (saved === 'light') {
+          const savedTheme = localStorage.getItem('theme');
+          if (savedTheme === 'light') {
             document.documentElement.classList.remove('dark');
           } else {
             document.documentElement.classList.add('dark');
           }
+          const savedLang = localStorage.getItem('lang') === 'sl' ? 'sl' : 'en';
+          document.documentElement.dataset.lang = savedLang;
+          document.documentElement.lang = savedLang;
         } catch {
           document.documentElement.classList.add('dark');
+          document.documentElement.dataset.lang = 'en';
         }
       })();
     </script>

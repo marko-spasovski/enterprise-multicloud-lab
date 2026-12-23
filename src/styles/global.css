@@ -23,6 +23,15 @@
     color: #e2e8f0;
   }
 
+  /* Instant zero-flash bilingual EN/SL switching for static Astro elements */
+  html[data-lang="sl"] [data-lang-only="en"] {
+    display: none !important;
+  }
+
+  html:not([data-lang="sl"]) [data-lang-only="sl"] {
+    display: none !important;
+  }
+
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;

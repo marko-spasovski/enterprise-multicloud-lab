@@ -1,10 +1,14 @@
 import { useMemo, useState } from 'react';
 import { CheckCircle2, Circle, Search, Star, Filter } from 'lucide-react';
 import { ROADMAP_LAYERS, ROADMAP_TOPICS } from '../data/roadmapData';
+import { useLang } from '../i18n/useLang';
+import { UI_TEXT } from '../i18n/translations';
 
 type FilterMode = 'all' | 'core' | 'completed' | 'remaining';
 
 export default function RoadmapChecklist() {
+  const lang = useLang();
+  const t = UI_TEXT[lang];
   const [filter, setFilter] = useState<FilterMode>('all');
   const [selectedLayer, setSelectedLayer] = useState<string>('All');
   const [query, setQuery] = useState<string>('');
@@ -56,7 +60,7 @@ export default function RoadmapChecklist() {
         <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800/90 dark:bg-[#0c121e]">
           <div className="flex items-baseline justify-between">
             <span className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Overall Curriculum Progress
+              {t.overallProgress}
             </span>
             <span className="font-mono text-sm font-bold text-orange-600 dark:text-orange-200/90/90">
               {stats.completed} / {stats.total} ({overallPct}%)
@@ -69,7 +73,7 @@ export default function RoadmapChecklist() {
             />
           </div>
           <p className="mt-2.5 text-xs text-slate-500 dark:text-slate-400">
-            Layer 0 &amp; core Layer 1 completed; Layer 2 actively underway (`fw02`, `dc01`, `dc02`, DNS, DHCP Failover, OU/AGDLP verified).
+            {t.overallProgressSub}
           </p>
         </div>
 
@@ -77,7 +81,7 @@ export default function RoadmapChecklist() {
           <div className="flex items-baseline justify-between">
             <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400">
               <Star className="h-3.5 w-3.5 fill-current" />
-              Core Interview Fundamentals (★)
+              {t.coreFundamentals}
             </span>
             <span className="font-mono text-sm font-bold text-amber-600 dark:text-amber-400">
               {stats.completedCore} / {stats.core} ({corePct}%)
@@ -90,7 +94,7 @@ export default function RoadmapChecklist() {
             />
           </div>
           <p className="mt-2.5 text-xs text-slate-500 dark:text-slate-400">
-            75 highest-priority production &amp; interview fundamentals tracked independently from stretch topics.
+            {t.coreFundamentalsSub}
           </p>
         </div>
       </div>
@@ -100,10 +104,10 @@ export default function RoadmapChecklist() {
         <div className="flex flex-wrap gap-1.5">
           {(
             [
-              { id: 'all', label: 'All', count: stats.total },
-              { id: 'core', label: 'Core ★', count: stats.core },
-              { id: 'completed', label: 'Completed', count: stats.completed },
-              { id: 'remaining', label: 'Remaining', count: stats.remaining },
+              { id: 'all', label: t.filterAll, count: stats.total },
+              { id: 'core', label: t.filterCore, count: stats.core },
+              { id: 'completed', label: t.filterCompleted, count: stats.completed },
+              { id: 'remaining', label: t.filterRemaining, count: stats.remaining },
             ] as const
           ).map((btn) => (
             <button
@@ -139,7 +143,7 @@ export default function RoadmapChecklist() {
               onChange={(e) => setSelectedLayer(e.target.value)}
               className="rounded-xl border border-slate-200 bg-slate-50 py-2 pr-8 pl-8 font-mono text-xs text-slate-800 focus:border-orange-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
             >
-              <option value="All">All Layers (8)</option>
+              <option value="All">{t.allLayers}</option>
               {ROADMAP_LAYERS.map((l) => (
                 <option key={l.id} value={l.id}>
                   {l.id}
@@ -154,7 +158,7 @@ export default function RoadmapChecklist() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search topic (e.g. AGDLP, SELinux)..."
+              placeholder={t.searchTopicPlaceholder}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3 pl-8 font-mono text-xs text-slate-900 placeholder:text-slate-400 focus:border-orange-500 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
             />
           </div>
@@ -163,7 +167,7 @@ export default function RoadmapChecklist() {
 
       {/* Results Count */}
       <div className="font-mono text-xs text-slate-500 dark:text-slate-400">
-        Showing <span className="font-semibold text-slate-900 dark:text-white">{filtered.length}</span> of {stats.total} topics
+        {t.showingTopics(filtered.length, stats.total)}
       </div>
 
       {/* Grouped Layer Sections */}
@@ -245,7 +249,7 @@ export default function RoadmapChecklist() {
                             title="Core Interview Fundamental"
                             className="inline-flex items-center gap-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-300"
                           >
-                            ★ Core
+                            {t.coreBadge}
                           </span>
                         )}
                         <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:bg-slate-800 dark:text-slate-400">
@@ -253,7 +257,7 @@ export default function RoadmapChecklist() {
                         </span>
                         {topic.completedRef && (
                           <span className="ml-auto rounded-md border border-orange-500/30 bg-orange-600/10 px-2 py-0.5 font-mono text-[10px] font-medium text-orange-700 dark:text-orange-200/90">
-                            Verified · {topic.completedRef}
+                            {t.verifiedPrefix} {topic.completedRef}
                           </span>
                         )}
                       </div>
@@ -270,7 +274,7 @@ export default function RoadmapChecklist() {
 
         {groupedByLayer.length === 0 && (
           <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center font-mono text-sm text-slate-500 dark:border-slate-800 dark:bg-[#0b111d]">
-            No roadmap topics matched your filter. Try clearing the search box.
+            {t.noTopicsMatched}
           </div>
         )}
       </div>
