@@ -1,0 +1,285 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {
+  CV_PROFILE,
+  CV_EDUCATION,
+  CV_EXPERIENCE,
+  CV_SKILLS,
+  ACTIVE_PROJECT,
+  CV_LANGUAGES,
+} from '../data/cvData';
+---
+
+<Layout
+  title="About & CV — Marko Spasovski"
+  description="Curriculum Vitae of Marko Spasovski — Junior System Administrator (Windows, Linux, Networking, Multi-Cloud) based in Maribor, Slovenia."
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <!-- Top Resume Header Card -->
+    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800/90 dark:bg-[#0b111d]">
+      <div class="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-8">
+        <div class="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border-2 border-orange-500/25 bg-slate-900 shadow-md">
+          <img
+            src={CV_PROFILE.photo}
+            alt={CV_PROFILE.name}
+            width="112"
+            height="112"
+            class="h-full w-full object-cover object-center"
+          />
+        </div>
+
+        <div class="min-w-0 flex-1 space-y-2.5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-orange-700 dark:text-orange-200/90">
+                {CV_PROFILE.availability}
+              </span>
+              <h1 class="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+                {CV_PROFILE.name}
+              </h1>
+              <p class="mt-1 font-display text-sm font-semibold text-orange-700 sm:text-base dark:text-orange-200/90/90">
+                {CV_PROFILE.headline}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onclick="window.print()"
+              class="no-print inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 font-mono text-xs font-medium text-slate-800 transition-colors hover:border-orange-500/35 hover:text-orange-700 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-orange-500/35 dark:hover:text-orange-400"
+            >
+              Print / Save PDF
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 font-mono text-xs text-slate-600 dark:text-slate-400">
+            <span>📍 {CV_PROFILE.location}</span>
+            <a href={`mailto:${CV_PROFILE.email}`} class="text-cyan-700 hover:underline dark:text-cyan-400">
+              ✉ {CV_PROFILE.email}
+            </a>
+            <a href={`tel:${CV_PROFILE.phone.replace(/\s+/g, '')}`} class="hover:text-slate-900 dark:hover:text-white">
+              ☎ {CV_PROFILE.phone}
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs">
+            <a
+              href={CV_PROFILE.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 transition-colors hover:border-orange-500/30 hover:text-orange-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-orange-400"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href={CV_PROFILE.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 transition-colors hover:border-cyan-500/50 hover:text-cyan-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-cyan-400"
+            >
+              LinkedIn ↗
+            </a>
+            <span class="rounded-lg border border-orange-500/25 bg-orange-600/10 px-2.5 py-1 text-orange-700 dark:text-orange-200/90">
+              Hack The Box Active
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mt-8 space-y-6">
+      <!-- 01 · PROFILE -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800/90 dark:bg-[#0b111d]">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+          01 · Profile
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px] dark:text-slate-300">
+          <strong class="font-semibold text-slate-900 dark:text-white">Junior System &amp; Infrastructure Administrator</strong> with a <strong class="font-semibold text-slate-900 dark:text-white">B.Sc. in Software Engineering</strong>, currently pursuing an <strong class="font-semibold text-slate-900 dark:text-white">M.Sc. in Informatics and Data Technologies</strong> at the University of Maribor (FERI). During an <strong class="font-semibold text-slate-900 dark:text-white">8-month System Engineer internship at OKTA AD</strong>, I worked hands-on with <strong class="font-semibold text-slate-900 dark:text-white">Windows Server, Active Directory, Group Policy, networking</strong> (VLANs, switches, routers, subnets), help desk support, and <strong class="font-semibold text-slate-900 dark:text-white">C# automation</strong>. Alongside systems and networking, I bring a solid programming background (<strong class="font-semibold text-slate-900 dark:text-white">C#, Java, Python</strong>, full-stack development) that helps me automate admin tasks and understand how applications rely on the underlying infrastructure. Still a dedicated student and learner who values <strong class="font-semibold text-slate-900 dark:text-white">mentorship and teamwork</strong>, I am actively seeking a <strong class="font-semibold text-slate-900 dark:text-white">Junior System Administrator or IT Infrastructure role in Slovenia or remote/EU</strong> where I can learn from experienced mentors, contribute from day one, and grow.
+        </p>
+      </section>
+
+      <!-- 02 · EXPERIENCE -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800/90 dark:bg-[#0b111d]">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+          02 · Experience
+        </h2>
+
+        <div class="mt-5 space-y-6">
+          {CV_EXPERIENCE.map((exp) => (
+            <div class="border-l-2 border-orange-500/30 pl-5">
+              <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                <div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
+                    {exp.role} — <span class="text-orange-600 dark:text-orange-200/90/90">{exp.company}</span>
+                  </h3>
+                  <p class="font-mono text-xs text-slate-500 dark:text-slate-400">{exp.location}</p>
+                </div>
+                <span class="rounded-lg bg-orange-600/10 px-2.5 py-1 font-mono text-xs font-semibold text-orange-700 dark:text-orange-200/90">
+                  {exp.period}
+                </span>
+              </div>
+
+              <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                {exp.bullets.map((b) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-600"></span>
+                    <span>
+                      <strong class="font-semibold text-slate-900 dark:text-white">{b.lead}</strong> {b.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 03 · ACTIVE HANDS-ON PROJECT -->
+      <section id="projects" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800/90 dark:bg-[#0b111d]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+            03 · Active Hands-On Lab Project
+          </h2>
+          <span class="rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-orange-700 dark:text-orange-200/90">
+            {ACTIVE_PROJECT.badge}
+          </span>
+        </div>
+
+        <div class="mt-4">
+          <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
+              {ACTIVE_PROJECT.title}
+            </h3>
+            <div class="no-print flex items-center gap-3 font-mono text-xs">
+              <a href="/architecture" class="font-semibold text-orange-600 hover:underline dark:text-orange-200/90/90">
+                Architecture →
+              </a>
+              <a href="/build-log" class="font-semibold text-cyan-700 hover:underline dark:text-cyan-400">
+                Build Log →
+              </a>
+              <a
+                href={CV_PROFILE.links.labRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+            {ACTIVE_PROJECT.summary}
+          </p>
+
+          <ul class="mt-3.5 space-y-2 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
+            {ACTIVE_PROJECT.bullets.map((b) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500"></span>
+                <span>
+                  <strong class="font-semibold text-slate-900 dark:text-white">{b.lead}</strong> {b.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {ACTIVE_PROJECT.tech.map((t) => (
+              <span class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-700 dark:bg-slate-800/90 dark:text-slate-300">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · TECHNICAL SKILLS (CONCISE SYSADMIN FOCUS) -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800/90 dark:bg-[#0b111d]">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+          04 · Core Technical Skills
+        </h2>
+
+        <div class="mt-5 grid gap-4 md:grid-cols-2">
+          {CV_SKILLS.map((group) => (
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#080d17]">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+                {group.category}
+              </h3>
+              <div class="mt-2.5 flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <span class="rounded-md bg-white px-2.5 py-0.5 font-mono text-[11px] text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-800">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 05 · EDUCATION & 06 · LANGUAGES -->
+      <div class="grid gap-6 lg:grid-cols-12">
+        <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7 dark:border-slate-800/90 dark:bg-[#0b111d]">
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+            05 · Education
+          </h2>
+
+          <div class="mt-5 space-y-4">
+            {CV_EDUCATION.map((edu) => (
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#080d17]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-semibold text-cyan-700 dark:text-cyan-400">
+                    {edu.period}
+                  </span>
+                  <span
+                    class:list={[
+                      'rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold',
+                      edu.status === 'Current'
+                        ? 'bg-orange-600/10 text-orange-700 dark:text-orange-200/90'
+                        : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+                    ]}
+                  >
+                    {edu.status}
+                  </span>
+                </div>
+                <h3 class="mt-1.5 font-display text-base font-bold text-slate-900 dark:text-white">
+                  {edu.degree}
+                </h3>
+                <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                  {edu.institution} · {edu.location}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-5 dark:border-slate-800/90 dark:bg-[#0b111d]">
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+            06 · Languages
+          </h2>
+
+          <div class="mt-5 space-y-3.5">
+            {CV_LANGUAGES.map((lang) => (
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#080d17]">
+                <div class="flex items-baseline justify-between">
+                  <span class="font-display text-sm font-bold text-slate-900 dark:text-white">
+                    {lang.language}
+                  </span>
+                  <span class="font-mono text-[11px] text-orange-600 dark:text-orange-200/90/90">
+                    {lang.pct}%
+                  </span>
+                </div>
+                <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{lang.level}</p>
+                <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                  <div
+                    class="h-full rounded-full bg-gradient-to-r from-orange-700 to-amber-600"
+                    style={`width: ${lang.pct}%`}
+                  ></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,89 @@
+---
+import { LAB_META } from '../data/labData';
+import { CV_PROFILE } from '../data/cvData';
+---
+
+<footer class="mt-20 border-t border-slate-200/80 bg-white/60 dark:border-slate-800/80 dark:bg-[#080d17]/80">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-8 md:grid-cols-3">
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <img
+            src={CV_PROFILE.photo}
+            alt={CV_PROFILE.name}
+            width="40"
+            height="40"
+            class="h-10 w-10 rounded-full border border-orange-500/40 object-cover object-center"
+          />
+          <div>
+            <div class="font-display text-base font-bold text-slate-900 dark:text-white">
+              {CV_PROFILE.name}
+            </div>
+            <div class="font-mono text-xs text-slate-500 dark:text-slate-400">
+              {CV_PROFILE.location}
+            </div>
+          </div>
+        </div>
+        <p class="max-w-sm text-sm text-slate-600 dark:text-slate-400">
+          {CV_PROFILE.headline}. Learning day by day, documenting openly, and looking to join an IT or infrastructure team.
+        </p>
+        <div class="flex flex-wrap gap-3 font-mono text-xs">
+          <a href={`mailto:${CV_PROFILE.email}`} class="text-orange-600 hover:underline dark:text-orange-200/90/90">
+            {CV_PROFILE.email}
+          </a>
+          <span class="text-slate-400">·</span>
+          <a href={CV_PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer" class="text-cyan-600 hover:underline dark:text-cyan-400">
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Navigation
+        </h3>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <li><a href="/" class="transition-colors hover:text-orange-600 dark:hover:text-orange-400">Home</a></li>
+          <li><a href="/architecture" class="transition-colors hover:text-orange-600 dark:hover:text-orange-400">Cloud Lab (Topology, Architecture &amp; Roadmap)</a></li>
+          <li><a href="/build-log" class="transition-colors hover:text-orange-600 dark:hover:text-orange-400">Build Log &amp; Troubleshooting Notes</a></li>
+          <li><a href="/cv" class="transition-colors hover:text-orange-600 dark:hover:text-orange-400">About &amp; CV</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Active Lab Status
+        </h3>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-xs text-slate-600 dark:border-slate-800 dark:bg-[#060a12] dark:text-slate-400">
+          <div class="flex justify-between py-0.5">
+            <span>Status</span>
+            <span class="text-orange-600 dark:text-orange-200/90/90">{LAB_META.statusBadge}</span>
+          </div>
+          <div class="flex justify-between py-0.5">
+            <span>Compute</span>
+            <span class="text-slate-900 dark:text-slate-200">20 vCPU · 96 GB RAM</span>
+          </div>
+          <div class="flex justify-between py-0.5">
+            <span>Last Updated</span>
+            <span class="text-slate-900 dark:text-slate-200">{LAB_META.lastUpdated}</span>
+          </div>
+          <div class="mt-2 border-t border-slate-200 pt-2 dark:border-slate-800">
+            <a
+              href={LAB_META.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-cyan-600 hover:underline dark:text-cyan-400"
+            >
+              github.com/marko-spasovski/enterprise-multicloud-lab ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row dark:border-slate-800/80">
+      <p>© {new Date().getFullYear()} {CV_PROFILE.name}. All lab public IPs, credentials, and private keys redacted.</p>
+      <p class="font-mono">Built with Astro · React · Tailwind CSS · GitHub Pages</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import BuildLogHub from '../../components/BuildLogHub';
+import { TROUBLESHOOTING_CASES } from '../../data/troubleshootingData';
+
+const entries = (await getCollection('build-log'))
+  .sort((a, b) => a.data.day - b.data.day)
+  .map((e) => ({
+    id: e.id,
+    day: e.data.day,
+    date: e.data.date,
+    cloud: e.data.cloud,
+    layer: e.data.layer,
+    title: e.data.title,
+    summary: e.data.summary,
+    tags: e.data.tags,
+  }));
+---
+
+<Layout
+  title="Build Log & Troubleshooting Notes (Days 1–9)"
+  description="Chronological daily lab notes (Day 1 through Day 9) and real troubleshooting case studies from building the corp.slolearn.com multi-cloud lab manually."
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <!-- Standardized Page Header -->
+    <div class="mb-8">
+      <div class="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-600/10 px-3 py-1 font-mono text-xs font-medium text-orange-700 dark:text-orange-200/90">
+        {entries.length} Daily Logs · {TROUBLESHOOTING_CASES.length} Troubleshooting Notes
+      </div>
+      <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        Build Log &amp; Troubleshooting Notes
+      </h1>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+        Every step I take building this 3-cloud lab manually from Day 1 forward — complete with commands, outputs, and the real troubleshooting incidents I hit along the way.
+      </p>
+    </div>
+
+    <BuildLogHub client:load entries={entries} />
+  </div>
+</Layout>

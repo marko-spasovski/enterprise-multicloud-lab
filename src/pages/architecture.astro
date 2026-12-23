@@ -1,0 +1,316 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TopologyExplorer from '../components/TopologyExplorer';
+import ArchitectureExplorer from '../components/ArchitectureExplorer';
+import RoadmapChecklist from '../components/RoadmapChecklist';
+import { LAB_META, LAYER_TRACKER } from '../data/labData';
+import { ROADMAP_TOPICS } from '../data/roadmapData';
+
+const completedTopics = ROADMAP_TOPICS.filter((t) => t.completed).length;
+const coreTopics = ROADMAP_TOPICS.filter((t) => t.core).length;
+const completedCore = ROADMAP_TOPICS.filter((t) => t.core && t.completed).length;
+---
+
+<Layout
+  title="Cloud Lab — Topology, Architecture & Roadmap"
+  description="Complete corp.slolearn.com multi-cloud lab hub: interactive GCP/Azure/AWS topology explorer, Layer 0–6 tracker, VLSM plan, 17-VM inventory, Default-Deny firewall matrix, Active Directory design, and 102-topic study roadmap."
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <!-- Standardized Page Header -->
+    <div class="mb-10 border-b border-slate-200 pb-8 dark:border-slate-800/80">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-600/10 px-3 py-1 font-mono text-xs font-medium text-orange-700 dark:text-orange-200/90">
+          {LAB_META.statusBadge}
+        </span>
+        <span class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 font-mono text-xs font-medium text-cyan-700 dark:text-cyan-300">
+          Master Plan {LAB_META.planVersion} · Updated {LAB_META.lastUpdated}
+        </span>
+      </div>
+
+      <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        Cloud Lab — <span class="font-mono text-orange-600 dark:text-orange-200/90/90">{LAB_META.domain}</span>
+      </h1>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+        Everything about my active 3-cloud enterprise lab in one place: interactive multi-cloud topology, Layer 0–6 progress, VLSM subnetting, 17-VM RAM budgets, Default-Deny firewall rules, Active Directory design, and the 102-topic study roadmap I follow.
+      </p>
+
+      <!-- Clean Internal Jump Bar -->
+      <div class="mt-6 flex flex-wrap gap-2 font-mono text-xs">
+        <a href="#topology" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">01. Topology</a>
+        <a href="#progress" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">02. Layer 0–6 Progress</a>
+        <a href="#vlsm" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">03. VLSM &amp; VLANs</a>
+        <a href="#inventory" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">04. 17-VM Inventory</a>
+        <a href="#firewall" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">05. Firewall Matrix</a>
+        <a href="#ad-design" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 hover:border-orange-500/30 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">06. AD / DNS / DHCP</a>
+        <a href="#roadmap" class="rounded-lg border border-orange-500/22 bg-orange-600/10 px-3 py-1.5 font-semibold text-orange-700 hover:border-orange-500/35 dark:text-orange-200/90">07. 102-Topic Roadmap</a>
+      </div>
+    </div>
+
+    <!-- ================= COMPACT LAB METRICS ================= -->
+    <div class="mb-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800/90 dark:bg-[#0b111d]">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Multi-Cloud</div>
+        <div class="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">3 Clouds</div>
+        <div class="mt-1 font-mono text-xs text-slate-500">GCP · Azure · AWS (Nested)</div>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800/90 dark:bg-[#0b111d]">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Fleet &amp; Compute</div>
+        <div class="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">17 VMs · 20c / 96 GB</div>
+        <div class="mt-1 font-mono text-xs text-slate-500">4 core nodes live · 32 GB/host</div>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800/90 dark:bg-[#0b111d]">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Segmentation</div>
+        <div class="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">5 VLANs · VLSM /26</div>
+        <div class="mt-1 font-mono text-xs text-slate-500">10.10.0.0/16 · WG 10.99.0.0/24</div>
+      </div>
+      <a href="#roadmap" class="rounded-2xl border border-slate-200 bg-white p-4 transition-colors hover:border-orange-500/30 dark:border-slate-800/90 dark:bg-[#0b111d]">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-orange-600 dark:text-orange-200/90/90">Roadmap Progress</div>
+        <div class="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">{completedTopics} / {ROADMAP_TOPICS.length}</div>
+        <div class="mt-1 font-mono text-xs text-slate-500">★ {completedCore} / {coreTopics} Core Topics ↓</div>
+      </a>
+    </div>
+
+    <!-- ================= 01. INTERACTIVE TOPOLOGY EXPLORER ================= -->
+    <section id="topology" class="mb-16 scroll-mt-24 space-y-5">
+      <div>
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+          Interactive Topology
+        </span>
+        <h2 class="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">
+          Multi-Cloud Topology &amp; VLAN Explorer
+        </h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          Click GCP, Azure, AWS, or the WireGuard S2S mesh below to inspect subnets, gateways, RAM budgets, and VM statuses.
+        </p>
+      </div>
+
+      <TopologyExplorer client:load />
+    </section>
+
+    <!-- ================= 02. LIVE LAYER 0–6 PROGRESS TRACKER ================= -->
+    <section id="progress" class="mb-16 scroll-mt-24 space-y-5">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+            Execution Pipeline
+          </span>
+          <h2 class="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">
+            Layer 0–6 Build Progress Tracker
+          </h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Each layer stacks on the previous one and advances only after verification, break-testing, and snapshotting.
+          </p>
+        </div>
+        <a href="/build-log" class="font-mono text-xs font-medium text-cyan-600 hover:underline dark:text-cyan-400">
+          Read Daily Build Logs (Days 1–9) →
+        </a>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {LAYER_TRACKER.map((item) => {
+          const isDone = item.status === 'Done';
+          const isInProgress = item.status === 'In Progress';
+          return (
+            <div
+              class:list={[
+                'flex flex-col justify-between rounded-2xl border p-5',
+                isDone
+                  ? 'border-orange-500/30 bg-white dark:bg-[#0b131b]'
+                  : isInProgress
+                    ? 'border-cyan-500/45 bg-white ring-1 ring-cyan-500/20 dark:bg-[#0a1420]'
+                    : 'border-slate-200 bg-white/80 dark:border-slate-800/80 dark:bg-[#0b101b]/75',
+              ]}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    {item.layer}
+                  </span>
+                  {isDone && (
+                    <span class="rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-orange-700 dark:text-orange-200/90">
+                      ✓ Done
+                    </span>
+                  )}
+                  {isInProgress && (
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/35 bg-cyan-500/12 px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyan-700 dark:text-cyan-300">
+                      <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400"></span>
+                      In Progress · {item.progressPct}%
+                    </span>
+                  )}
+                  {!isDone && !isInProgress && (
+                    <span class="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                      Planned
+                    </span>
+                  )}
+                </div>
+
+                <h3 class="mt-2 font-display text-base font-bold text-slate-900 dark:text-white">
+                  {item.title}
+                </h3>
+                <p class="mt-0.5 font-mono text-[11px] text-cyan-700 dark:text-cyan-400">
+                  {item.hosts}
+                </p>
+                <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  {item.summary}
+                </p>
+
+                {item.completedHighlights.length > 0 && (
+                  <ul class="mt-3 space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                    {item.completedHighlights.map((h) => (
+                      <li class="flex items-start gap-2">
+                        <span class="text-orange-400/90">✓</span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div class="mt-4 pt-2">
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                  <div
+                    class:list={[
+                      'h-full rounded-full',
+                      isDone ? 'bg-orange-600' : isInProgress ? 'bg-cyan-500' : 'bg-slate-400/30',
+                    ]}
+                    style={`width: ${item.progressPct}%`}
+                  ></div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- ================= 03–05. VLSM, 17-VM INVENTORY & FIREWALL MATRIX ================= -->
+    <ArchitectureExplorer client:load />
+
+    <!-- ================= 06. AD / AGDLP / DNS / DHCP FAILOVER DESIGN ================= -->
+    <section id="ad-design" class="mt-16 scroll-mt-24 space-y-6">
+      <div>
+        <div class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+          Identity, Naming &amp; Redundancy (Live on Azure Day 9)
+        </div>
+        <h2 class="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">
+          Active Directory, AGDLP, DNS &amp; DHCP Failover Design
+        </h2>
+        <p class="mt-1 max-w-3xl text-sm text-slate-600 dark:text-slate-400">
+          Single-forest, single-domain Tier-0 architecture on VLAN 10 (<code class="font-mono text-xs text-cyan-700 dark:text-cyan-400">10.10.10.0/24</code>) backed by redundant Domain Controllers (<code>dc01</code> Desktop Experience + <code>dc02</code> Server Core) with 0/5 verified AD replication.
+        </p>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800/90 dark:bg-[#0b111d]">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
+              Organizational Unit (OU) Hierarchy
+            </h3>
+            <span class="rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[11px] text-orange-700 dark:text-orange-200/90">
+              Built · Day 9
+            </span>
+          </div>
+          <pre class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-[#070b14] dark:text-orange-200/90"><code>corp.slolearn.com (Forest &amp; Domain · NetBIOS: CORP)
+ └── OU=Corp
+      ├── OU=Admins           → adm-marko (Domain Admins)
+      ├── OU=Users            → marko (IT), ana (HR)
+      ├── OU=Groups           → GG-* Global &amp; DL-* Domain Local
+      ├── OU=ServiceAccounts  → svc-ldap-bind (Zero Admin, LDAPS :636)
+      └── OU=Computers
+           ├── OU=Servers     → fs01, lnx01, rhel01, mail01...
+           └── OU=Workstations→ client01 (VLAN 30)</code></pre>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800/90 dark:bg-[#0b111d]">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
+              AGDLP Role-Based Access Nesting
+            </h3>
+            <span class="rounded-full border border-orange-500/30 bg-orange-600/10 px-2.5 py-0.5 font-mono text-[11px] text-orange-700 dark:text-orange-200/90">
+              Built · Day 9
+            </span>
+          </div>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">
+            <strong>A</strong>ccount → <strong>G</strong>lobal Group (<em>WHO they are</em>) → <strong>D</strong>omain <strong>L</strong>ocal Group (<em>WHAT resource</em>) → <strong>P</strong>ermission.
+          </p>
+
+          <div class="mt-4 space-y-2.5 font-mono text-xs">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-[#070b14]">
+              <div class="text-[11px] text-slate-500">IT Department &amp; Linux SSH</div>
+              <div class="mt-1 text-slate-800 dark:text-slate-200">
+                <span class="text-cyan-700 dark:text-cyan-400">marko</span> → <span class="text-orange-700 dark:text-orange-200/90/90">GG-IT</span> → <span class="text-amber-700 dark:text-amber-300">DL-Share-IT-RW</span> &amp; <span class="text-amber-700 dark:text-amber-300">DL-Share-Public-RW</span>
+              </div>
+              <div class="mt-1 text-slate-700 dark:text-slate-300">
+                <span class="text-cyan-700 dark:text-cyan-400">adm-marko, marko</span> → <span class="text-orange-700 dark:text-orange-200/90/90">Linux-SSH-Admins</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-[#070b14]">
+              <div class="text-[11px] text-slate-500">HR Isolation Proof (Access-Based Enumeration)</div>
+              <div class="mt-1 text-slate-800 dark:text-slate-200">
+                <span class="text-cyan-700 dark:text-cyan-400">ana</span> → <span class="text-orange-700 dark:text-orange-200/90/90">GG-HR</span> → <span class="text-amber-700 dark:text-amber-300">DL-Share-HR-RW</span> &amp; <span class="text-amber-700 dark:text-amber-300">DL-Share-Public-RW</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800/90 dark:bg-[#0b111d]">
+          <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
+            AD-Integrated DNS &amp; Cross-Pointing
+          </h3>
+          <ul class="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 text-orange-400/90">✓</span>
+              <span><strong>Cross-Pointed Resolvers:</strong> <code>dc01</code> uses <code>10.10.10.11</code> + <code>127.0.0.1</code>; <code>dc02</code> uses <code>10.10.10.10</code> + <code>127.0.0.1</code> to prevent DNS islanding.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 text-orange-400/90">✓</span>
+              <span><strong>Upstream Forwarder:</strong> Points to <code>10.10.10.1</code> (<code>fw02</code> Unbound) for clean outbound egress control.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 text-orange-400/90">✓</span>
+              <span><strong>Secure Dynamic Reverse Zones:</strong> <code>10.10.10</code>, <code>10.10.20</code>, and <code>10.10.30.in-addr.arpa</code>.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800/90 dark:bg-[#0b111d]">
+          <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
+            50/50 Load-Balance DHCP Failover &amp; Relay
+          </h3>
+          <ul class="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 text-orange-400/90">✓</span>
+              <span><strong>AD-Authorized Dual Servers:</strong> Both <code>dc01</code> and <code>dc02</code> authorized via <code>Add-DhcpServerInDC</code>.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 text-orange-400/90">✓</span>
+              <span><strong>VLAN 30 Scope (<code>10.10.30.100–200</code>):</strong> 50/50 Load-Balance Failover advertising Gateway <code>10.10.30.1</code> and DNS <code>.10.10</code> / <code>.10.11</code>.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 text-cyan-500">○</span>
+              <span><strong>Cross-VLAN DHCP Relay:</strong> <code>fw02</code> relays VLAN 30 broadcasts to <code>dc01</code> &amp; <code>dc02</code> on VLAN 10.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 07. 102-TOPIC STUDY ROADMAP ================= -->
+    <section id="roadmap" class="mt-20 scroll-mt-24 border-t border-slate-200 pt-14 dark:border-slate-800/80">
+      <div class="mb-8">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+          Study &amp; Build Checklist · 102 Topics (75 Core ★)
+        </span>
+        <h2 class="mt-1 font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+          102-Topic Study Roadmap
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          The checklist of sysadmin, networking, security, and cloud concepts I follow step by step while building this lab — useful terms to know hands-on, tracked cleanly as I verify each one.
+        </p>
+      </div>
+
+      <RoadmapChecklist client:load />
+    </section>
+  </div>
+</Layout>

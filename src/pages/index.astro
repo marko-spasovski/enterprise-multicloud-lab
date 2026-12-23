@@ -1,0 +1,208 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { LAB_META } from '../data/labData';
+import { ROADMAP_TOPICS } from '../data/roadmapData';
+import { CV_PROFILE, CV_EXPERIENCE } from '../data/cvData';
+
+const completedTopics = ROADMAP_TOPICS.filter((t) => t.completed).length;
+const internship = CV_EXPERIENCE[0];
+---
+
+<Layout title="Marko Spasovski — System Administrator Portfolio & Multi-Cloud Lab">
+  <!-- ================= HERO: PERSONAL INTRO ================= -->
+  <section class="border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div class="grid items-start gap-8 lg:grid-cols-12">
+        <!-- Left Personal Introduction -->
+        <div class="space-y-5 lg:col-span-8">
+          <div class="animate-fade-up flex flex-col gap-5 sm:flex-row sm:items-center">
+            <div class="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border-2 border-orange-500/25 bg-slate-900 shadow-lg sm:h-32 sm:w-32">
+              <img
+                src={CV_PROFILE.photo}
+                alt="Marko Spasovski in Slovenia"
+                width="128"
+                height="128"
+                class="h-full w-full object-cover object-center"
+              />
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-600/10 px-3 py-1 font-mono text-[11px] font-medium text-orange-700 dark:text-orange-200/90">
+                  <span class="relative flex h-2 w-2">
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-orange-600"></span>
+                  </span>
+                  Open to Opportunities · Slovenia &amp; EU
+                </span>
+                <span class="rounded-full border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+                  📍 {CV_PROFILE.location}
+                </span>
+              </div>
+
+              <h1 class="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+                {CV_PROFILE.name}
+              </h1>
+              <p class="font-display text-sm font-semibold text-orange-700 sm:text-base dark:text-orange-200/90/90">
+                {CV_PROFILE.headline}
+              </p>
+            </div>
+          </div>
+
+          <div class="animate-fade-up animate-delay-1 space-y-3 text-sm leading-relaxed text-slate-600 sm:text-[15px] dark:text-slate-300">
+            <p>
+              Hello, I'm <strong class="font-semibold text-slate-900 dark:text-white">Marko Spasovski</strong>. I finished my <strong class="font-semibold text-slate-900 dark:text-white">B.Sc. in Software Engineering</strong> in Skopje and moved to <strong class="font-semibold text-slate-900 dark:text-white">Maribor, Slovenia</strong>, where I'm currently pursuing an <strong class="font-semibold text-slate-900 dark:text-white">M.Sc. in Informatics and Data Technologies</strong> at the University of Maribor (FERI).
+            </p>
+            <p>
+              During my studies, I got an <strong class="font-semibold text-slate-900 dark:text-white">8-month System Engineer internship at OKTA AD</strong> and became genuinely fascinated by <strong class="font-semibold text-slate-900 dark:text-white">infrastructure, how systems work under the hood, and networking</strong>. As a student and eager learner, I'm deeply grateful for every mentor and engineer who takes the time to share their experience. Right now I'm looking for an opportunity to join an <strong class="font-semibold text-slate-900 dark:text-white">IT or infrastructure team in Slovenia (or beyond)</strong> where I can <strong class="font-semibold text-slate-900 dark:text-white">learn from experienced mentors, collaborate, contribute from day one, and build my way up</strong>.
+            </p>
+          </div>
+
+          <!-- Clean Contextual Profile Links -->
+          <div class="animate-fade-up animate-delay-2 flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="/cv"
+              class="inline-flex items-center gap-2 rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-orange-600 dark:bg-orange-700/90 dark:text-orange-50 dark:hover:bg-orange-600/90"
+            >
+              Read Full CV →
+            </a>
+            <a
+              href={`mailto:${CV_PROFILE.email}`}
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-all hover:-translate-y-0.5 hover:border-cyan-500/60 hover:text-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-cyan-500/60 dark:hover:text-cyan-300"
+            >
+              Get in Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Quick Profile Summary -->
+        <div class="animate-fade-up animate-delay-2 lg:col-span-4">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800/90 dark:bg-[#0b111d]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                At a Glance
+              </span>
+              <span class="rounded-full bg-orange-600/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-orange-700 dark:text-orange-200/90">
+                Linux Daily Driver
+              </span>
+            </div>
+
+            <dl class="mt-4 space-y-3 text-xs">
+              {CV_PROFILE.highlights.map((h) => (
+                <div class="border-b border-slate-100 pb-2.5 last:border-0 last:pb-0 dark:border-slate-800/80">
+                  <dt class="font-mono text-[10px] uppercase tracking-wider text-slate-500">{h.label}</dt>
+                  <dd class="mt-0.5 font-semibold text-slate-900 dark:text-white">{h.title}</dd>
+                  <dd class="text-slate-500 dark:text-slate-400">{h.sub}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY I'M BUILDING THIS 3-CLOUD LAB ================= -->
+  <section class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 lg:px-8">
+    <div class="overflow-hidden rounded-2xl border border-orange-500/22 bg-white dark:bg-[#0a131c]">
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-600 dark:text-orange-200/90/90">
+            Active Hands-On Project · {LAB_META.domain}
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-orange-500/30 bg-orange-600/10 px-3 py-1 font-mono text-[11px] font-semibold text-orange-700 dark:text-orange-200/90">
+            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-600"></span>
+            {LAB_META.statusBadge}
+          </span>
+        </div>
+
+        <h2 class="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+          Why I'm Building an Enterprise Lab Across 3 Clouds
+        </h2>
+
+        <div class="mt-4 space-y-3 text-sm leading-relaxed text-slate-600 sm:text-[15px] dark:text-slate-300">
+          <p>
+            Between my <strong class="font-semibold text-slate-900 dark:text-white">OKTA AD internship</strong>, building a <strong class="font-semibold text-slate-900 dark:text-white">full-stack ERP inventory system</strong> for my Master's coursework, and what I already do in my free time — running <strong class="font-semibold text-slate-900 dark:text-white">Linux as my main OS</strong>, testing systems, and exploring networking — I wanted to bring everything together into one real infrastructure project. I've explored distributions from <strong class="font-semibold text-slate-900 dark:text-white">Arch</strong> and <strong class="font-semibold text-slate-900 dark:text-white">Fedora / Red Hat</strong> to <strong class="font-semibold text-slate-900 dark:text-white">Debian flavours</strong> (when I pick an OS myself, I love spinning up a clean minimal Debian and installing everything from scratch).
+          </p>
+          <p>
+            Because I'm interested in <strong class="font-semibold text-slate-900 dark:text-white">home-labbing</strong>, I talked through what I already knew with <strong class="font-semibold text-slate-900 dark:text-white">AI to connect the missing pieces</strong> and create one clear big-picture diagram across <strong class="font-semibold text-slate-900 dark:text-white">GCP, Azure, and AWS</strong>. Right now it lets me dive deep into <strong class="font-semibold text-slate-900 dark:text-white">Red Hat, Ubuntu Server, Windows Server, OPNsense firewalls, and cloud services</strong> — and once I get dedicated home-lab equipment in the future, I plan to migrate parts of it on-prem (or run a hybrid cloud + homelab setup).
+          </p>
+          <p>
+            I'm <strong class="font-semibold text-slate-900 dark:text-white">building every piece manually day by day</strong>, using AI as a learning guide whenever I get stuck, and <strong class="font-semibold text-slate-900 dark:text-white">documenting every command and debugging lesson publicly</strong> so anyone interested can follow along or build the exact same lab.
+          </p>
+        </div>
+
+        <!-- Compact Metrics Bar -->
+        <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 dark:border-slate-800 dark:bg-[#070c15]">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Clouds</div>
+            <div class="mt-0.5 font-display text-lg font-bold text-slate-900 dark:text-white">GCP · Azure · AWS</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 dark:border-slate-800 dark:bg-[#070c15]">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Planned Lab Fleet</div>
+            <div class="mt-0.5 font-display text-lg font-bold text-slate-900 dark:text-white">17 VMs · 5 VLANs</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 dark:border-slate-800 dark:bg-[#070c15]">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Current Progress</div>
+            <div class="mt-0.5 font-display text-lg font-bold text-slate-900 dark:text-white">Day 9 · Layer 2</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 dark:border-slate-800 dark:bg-[#070c15]">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Study Roadmap</div>
+            <div class="mt-0.5 font-display text-lg font-bold text-slate-900 dark:text-white">{completedTopics} / {ROADMAP_TOPICS.length} Verified</div>
+          </div>
+        </div>
+
+        <!-- Contextual Lab Exploration CTAs -->
+        <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-6 dark:border-slate-800/80">
+          <a
+            href="/architecture"
+            class="inline-flex items-center gap-2 rounded-xl bg-orange-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-orange-600 dark:bg-orange-700/90 dark:text-orange-50 dark:hover:bg-orange-600/90"
+          >
+            Explore Cloud Lab (Topology, Architecture &amp; Roadmap) →
+          </a>
+          <a
+            href="/build-log"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-all hover:-translate-y-0.5 hover:border-cyan-500/60 hover:text-cyan-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-cyan-500/60 dark:hover:text-cyan-300"
+          >
+            Read Build Log &amp; Troubleshooting (Days 1–9) →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HANDS-ON EXPERIENCE (OKTA AD) ================= -->
+  <section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:px-8">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800/90 dark:bg-[#0b111d]">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">
+            Hands-On Experience · 03/2025 – 10/2025
+          </span>
+          <h2 class="mt-1 font-display text-2xl font-bold text-slate-900 dark:text-white">
+            System Engineer Intern at {internship.company}
+          </h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            {internship.location} · 8-month internship during my studies that sparked my focus on enterprise infrastructure and daily IT operations.
+          </p>
+        </div>
+        <a href="/cv" class="font-mono text-xs font-semibold text-cyan-700 hover:underline dark:text-cyan-400">
+          Full CV &amp; Skills →
+        </a>
+      </div>
+
+      <ul class="mt-6 grid gap-3 md:grid-cols-2">
+        {internship.bullets.map((b, idx) => (
+          <li
+            class:list={[
+              'rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 text-xs leading-relaxed text-slate-700 sm:text-sm dark:border-slate-800 dark:bg-[#080d17] dark:text-slate-300',
+              idx === internship.bullets.length - 1 && 'md:col-span-2',
+            ]}
+          >
+            <strong class="font-semibold text-slate-900 dark:text-white">{b.lead}</strong> {b.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>

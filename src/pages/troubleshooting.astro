@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TroubleshootingList from '../components/TroubleshootingList';
+import { TROUBLESHOOTING_CASES } from '../data/troubleshootingData';
+---
+
+<Layout
+  title="Troubleshooting Case Studies"
+  description="Real-world infrastructure debugging postmortems from Days 1–9: OPNsense DNS & Floating Rule WAN catch, Debian ip addr flush, AD Replication 58/1722/1908, and VLAN ARP break-tests."
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-10 border-b border-slate-200 pb-8 dark:border-slate-800/80">
+      <div class="inline-flex items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 font-mono text-xs font-medium text-rose-700 dark:text-rose-300">
+        {TROUBLESHOOTING_CASES.length} Real Debugging Incidents &amp; Break-Tests · Days 1–9
+      </div>
+      <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        Troubleshooting Notes
+      </h1>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+        Real mistakes, firewall blocks, and intentional break-tests I ran into while building the lab manually — documented with the exact commands, root causes, and lessons learned so others (and my future self) can solve them faster.
+      </p>
+    </div>
+
+    <TroubleshootingList client:load />
+  </div>
+</Layout>

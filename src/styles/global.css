@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    background-color: #060a12;
+    color: #e2e8f0;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Subtle engineering grid background */
+.bg-infra-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+}
+
+html.dark .bg-infra-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.032) 1px, transparent 1px);
+}
+
+/* Subtle entrance animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-delay-1 { animation-delay: 80ms; }
+.animate-delay-2 { animation-delay: 160ms; }
+.animate-delay-3 { animation-delay: 240ms; }
+.animate-delay-4 { animation-delay: 320ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+}
+
+/* Shiki dual-theme support */
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: #090e18 !important;
+}
+
+html:not(.dark) .astro-code {
+  background-color: #f8fafc !important;
+}
+
+/* =========================================================
+   Bespoke Technical Documentation Prose (Build Log Articles)
+   ========================================================= */
+.lab-prose {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #334155;
+}
+
+html.dark .lab-prose {
+  color: #cbd5e1;
+}
+
+.lab-prose > *:first-child {
+  margin-top: 0;
+}
+
+.lab-prose h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #0f172a;
+  scroll-margin-top: 5.5rem;
+}
+
+html.dark .lab-prose h2 {
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+  color: #f8fafc;
+}
+
+.lab-prose h3 {
+  margin-top: 1.9rem;
+  margin-bottom: 0.7rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #0f172a;
+  scroll-margin-top: 5.5rem;
+}
+
+html.dark .lab-prose h3 {
+  color: #e2e8f0;
+}
+
+.lab-prose h4 {
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+html.dark .lab-prose h4 {
+  color: #cbd5e1;
+}
+
+.lab-prose p {
+  margin-top: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.lab-prose strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+html.dark .lab-prose strong {
+  color: #f1f5f9;
+}
+
+.lab-prose a {
+  color: #ea580c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.dark .lab-prose a {
+  color: #d98a54;
+}
+
+.lab-prose hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+html.dark .lab-prose hr {
+  border-top-color: rgba(148, 163, 184, 0.14);
+}
+
+.lab-prose ul,
+.lab-prose ol {
+  margin: 0.85rem 0 1.15rem 1.4rem;
+}
+
+.lab-prose ul {
+  list-style-type: disc;
+}
+
+.lab-prose ol {
+  list-style-type: decimal;
+}
+
+.lab-prose li {
+  margin: 0.35rem 0;
+  padding-left: 0.2rem;
+}
+
+.lab-prose li > ul,
+.lab-prose li > ol {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Inline code */
+.lab-prose :not(pre) > code {
+  font-size: 0.84em;
+  padding: 0.15rem 0.42rem;
+  border-radius: 0.375rem;
+  background-color: rgba(234, 88, 12, 0.08);
+  border: 1px solid rgba(234, 88, 12, 0.2);
+  color: #c2410c;
+  word-break: break-word;
+}
+
+html.dark .lab-prose :not(pre) > code {
+  background-color: rgba(251, 146, 60, 0.09);
+  border-color: rgba(251, 146, 60, 0.2);
+  color: #e5a97c;
+}
+
+/* Code blocks + copy button wrapper */
+.lab-prose .code-block-wrapper {
+  position: relative;
+  margin: 1.3rem 0;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  background-color: #f8fafc;
+}
+
+html.dark .lab-prose .code-block-wrapper {
+  border-color: rgba(148, 163, 184, 0.16);
+  background-color: #090e18;
+}
+
+.lab-prose .code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.85rem;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #f1f5f9;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+html.dark .lab-prose .code-block-header {
+  border-bottom-color: rgba(148, 163, 184, 0.12);
+  background-color: #0d1422;
+  color: #94a3b8;
+}
+
+.lab-prose pre.astro-code {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.lab-prose .copy-code-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.375rem;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.7rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lab-prose .copy-code-btn:hover {
+  border-color: #c2410c;
+  color: #ea580c;
+}
+
+html.dark .lab-prose .copy-code-btn {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.8);
+  color: #cbd5e1;
+}
+
+html.dark .lab-prose .copy-code-btn:hover {
+  border-color: rgba(249, 115, 22, 0.6);
+  color: #d98a54;
+}
+
+/* Tables inside Markdown */
+.lab-prose .table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.4rem 0;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+html.dark .lab-prose .table-scroll-wrapper {
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+.lab-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.lab-prose thead {
+  background-color: #f1f5f9;
+}
+
+html.dark .lab-prose thead {
+  background-color: #0d1524;
+}
+
+.lab-prose th {
+  padding: 0.7rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #334155;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+html.dark .lab-prose th {
+  color: #94a3b8;
+  border-bottom-color: rgba(148, 163, 184, 0.16);
+}
+
+.lab-prose td {
+  padding: 0.68rem 0.9rem;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+}
+
+html.dark .lab-prose td {
+  border-bottom-color: rgba(148, 163, 184, 0.08);
+}
+
+.lab-prose tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.lab-prose tbody tr:hover {
+  background-color: rgba(234, 88, 12, 0.04);
+}
+
+html.dark .lab-prose tbody tr:hover {
+  background-color: rgba(251, 146, 60, 0.04);
+}
+
+/* Clean print formatting for /cv page */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  html.dark,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  * {
+    box-shadow: none !important;
+  }
+}

@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RoadmapChecklist from '../components/RoadmapChecklist';
+---
+
+<Layout
+  title="102-Topic Study Roadmap"
+  description="Interactive 102-topic hands-on enterprise sysadmin, networking, security, and multi-cloud roadmap (75 Core ★ interview fundamentals) tracked live across Layers 0–6."
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mb-10 border-b border-slate-200 pb-8 dark:border-slate-800/80">
+      <div class="inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-600/10 px-3 py-1 font-mono text-xs font-medium text-orange-700 dark:text-orange-200/90">
+        102 Topics · 75 Core ★ Concepts · Layers 0–6 + Side Sandboxes
+      </div>
+      <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        Study &amp; Build Roadmap
+      </h1>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+        The structured checklist I follow while building <code class="font-mono text-sm text-cyan-700 dark:text-cyan-400">corp.slolearn.com</code> — a practical map of system administration, networking, security, and cloud terms and concepts worth knowing hands-on. Checked items are already built and verified in my daily logs.
+      </p>
+    </div>
+
+    <RoadmapChecklist client:load />
+  </div>
+</Layout>
