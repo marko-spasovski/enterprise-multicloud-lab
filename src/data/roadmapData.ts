@@ -51,9 +51,9 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Living architecture diagram, firewall matrix, and daily build/troubleshooting logs published on GitHub.',
   },
   {
-    id: 5, layer: 'Layer 0', section: 'Design Fundamentals', core: false, completed: true, completedRef: 'Master Plan v2.0',
+    id: 5, layer: 'Layer 0', section: 'Design Fundamentals', core: false, completed: true, completedRef: 'Day 12',
     title: 'IPAM & DCIM (NetBox)',
-    detail: 'Structured Markdown IP/VLAN source-of-truth tables designed to scale cleanly into NetBox.',
+    detail: 'Deployed NetBox v4.7 via Docker Compose on debian-sysadmin and REST-API-seeded all 4 Sites, 5 VLANs, 13 Prefixes, DHCP pool, 3 Clusters, and 17 VMs.',
   },
   {
     id: 6, layer: 'Layer 0', section: 'Design Fundamentals', core: false, completed: true, completedRef: 'Days 7–9',
