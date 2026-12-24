@@ -17,7 +17,7 @@ This repository hosts the live architecture documentation, interactive multi-clo
 | **Planned Fleet** | 17 VMs budgeted cleanly under 32 GB RAM per cloud host |
 | **Network Design** | Zero-overlap `10.10.0.0/16` supernet · 5 segmented VLANs · `/26` VLSM slices on VLAN 20 · WireGuard S2S Mesh (`10.99.0.0/24`) |
 | **Security Posture** | Default-Deny OPNsense 26.7 firewalls (`fw01`, `fw02`, `fw03`) with `!Corp_VLANs` isolation and Tier-0/1/2 separation |
-| **Current Live State** | Layer 0 & Layer 1 Done (`fw01` snapshotted) · Layer 2 Deployed (`fw02` + `DHCRelay`, `dc01`/`dc02` + LDAPS `:636`, `ca01` Enterprise Root CA, `fs01` SMB/DFS/ABE/FSRM/VSS, `client01` Win 11 GPO/ABE verified) · **WireGuard S2S Mesh (`10.99.0.0/24`) & Multi-Cloud `lab-status` Ops CLI Live** (`gcloud`/`az`/`aws` + Proxmox `PVEAuditor` REST API + QEMU Guest Agent IPs) |
+| **Current Live State** | Layer 0, Layer 1 & Layer 2 Complete (`fw01` & `fw02` snapshotted, Azure public RDP `3389` locked down, `dc01`→`dc02` failover verified) · **WireGuard S2S Mesh (`10.99.0.0/24`), Multi-Cloud `lab-status` Ops CLI (GCP Proxmox REST API + QEMU Guest Agent IPs & Azure Hyper-V OpenSSH), and NetBox v4.7 IPAM/DCIM Source of Truth Live & Seeded** |
 
 ---
 
