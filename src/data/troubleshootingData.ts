@@ -18,6 +18,34 @@ export interface TroubleshootingCase {
 
 export const TROUBLESHOOTING_CASES: TroubleshootingCase[] = [
   {
+    id: 'proxmox-asymmetric-routing-and-privsep-rbac',
+    day: 12,
+    daySlug: 'day-12',
+    date: '2026-12-25',
+    cloud: 'GCP',
+    severity: 'High',
+    category: 'Linux Networking',
+    title: 'WireGuard Asymmetric Routing to Proxmox UI (10.10.255.1:8006) & Proxmox API Privilege Separation Empty []',
+    symptom:
+      'Over WireGuard, fw01 (10.99.0.1) replied to pings cleanly while Proxmox VE (10.10.255.1:8006) stayed CLOSED (HTTP_CODE:000). After restoring L3 reachability, the read-only Proxmox REST API token authenticated (HTTP 200) but returned an empty VM list ({"data":[]}).',
+    rootCause:
+      '(1) Because WG_MESH on fw01 has IPv4 type None, OPNsense forwarded 10.99.0.10 to proxmox-cluster-1 without SNAT; proxmox-cluster-1 had no route for 10.99.0.0/24 and sent SYN-ACK replies out ens4 instead of back to fw01 (10.10.255.2). (2) With --privsep 1 enabled on a Proxmox API token, effective permissions equal User ACL ∩ Token ACL—granting PVEAuditor only to the token while the user had zero ACLs hid all VMs.',
+    resolution:
+      'Added a static return route on proxmox-cluster-1 (ip route add 10.99.0.0/24 via 10.10.255.2 dev vmbr0) to immediately open 10.10.255.1:8006, then granted PVEAuditor to the lab-ro@pve user as well (pveum aclmod / -user lab-ro@pve -role PVEAuditor)—instantly listing live VMs and QEMU Guest Agent IPs in lab-status.',
+    takeaway:
+      'When a VPN gateway is reachable but a host behind its WAN transit link is not, check for missing return routes (asymmetric routing). On Proxmox VE, always grant roles to both User and Token when Privilege Separation is enabled.',
+    diagnosticSnippet: `# 1. Fix asymmetric routing on proxmox-cluster-1:
+ssh gcp-pve "sudo ip route add 10.99.0.0/24 via 10.10.255.2 dev vmbr0"
+
+# 2. Fix Proxmox Privilege Separation (Effective = User ACL ∩ Token ACL):
+ssh gcp-pve "sudo pveum aclmod / -user lab-ro@pve -role PVEAuditor"
+
+# 3. Enable fw01 auto-start on boot + QEMU Guest Agent:
+ssh gcp-pve "sudo qm set 100 --onboot 1 --agent enabled=1"`,
+    snippetLang: 'bash',
+    tags: ['Asymmetric Routing', 'Proxmox REST API', 'PVEAuditor', 'Privilege Separation', 'WireGuard'],
+  },
+  {
     id: 'dhcp-failover-missing-gateway-and-repadmin-ade-vs-adep',
     day: 11,
     daySlug: 'day-11',
