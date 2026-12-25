@@ -9,7 +9,7 @@
 
 This repository hosts the live architecture documentation, interactive multi-cloud topology explorer, troubleshooting postmortems, 102-topic curriculum tracker, and complete daily build logs for **`corp.slolearn.com`** — a hands-on enterprise lab spanning **Google Cloud (GCP)**, **Microsoft Azure**, and **Amazon Web Services (AWS)**.
 
-### Lab Highlights (Master Plan v2.0 · Active Build: Day 12 / Multi-Cloud Ops + Layer 2)
+### Lab Highlights (Master Plan v2.0 · Active Build: Day 13 / Layer 3 Linux Core)
 
 | Dimension | Specification |
 | :--- | :--- |
@@ -26,7 +26,7 @@ This repository hosts the live architecture documentation, interactive multi-clo
 - **`/`** — Hero status, live lab Bento metrics, interactive **Multi-Cloud Topology & VLAN Explorer**, Layer 0–6 tracker, and featured troubleshooting wins
 - **`/architecture`** — Filterable **VLSM & VLAN Plan**, **17-VM Inventory & RAM Budget**, **Default-Deny Firewall Matrix**, and **AD / AGDLP / DNS / DHCP Failover** blueprint
 - **`/troubleshooting`** — Deep-dive postmortems from Days 1–12 (Asymmetric routing `10.99.0.0/24` on `proxmox-cluster-1` & Proxmox RBAC Privilege Separation `User ACL ∩ Token ACL`, DHCP Failover missing `003 Router` / `Replicate Scope`, `repadmin /Ade` vs `/AdeP` `8524`, AD CS `0x80072082` & `sconfig` Error `83`, `fw02` `OPT2` `configctl filter reload` & DFS ABE UAC token, AD Replication `58`/`1722`/`1908`, OPNsense Floating Rule `*` WAN catch, `!Corp_VLANs` DNS block, Debian `ip addr flush`, and VLAN break-test ARP diagnostics)
-- **`/build-log`** — Complete, unedited daily lab logs (`day-01` through `day-12`) with syntax-highlighted commands, one-click copy, sidebar Table of Contents, and Prev/Next Day navigation
+- **`/build-log`** — Complete, unedited daily lab logs (`day-01` through `day-13`) with syntax-highlighted commands, one-click copy, sidebar Table of Contents, and Prev/Next Day navigation
 - **`/roadmap`** — Interactive filterable 102-topic study roadmap (`All` / `Core ★` / `Completed` / `Remaining`)
 - **Bilingual UI (`EN` / `SL`)** — Instant, persistent English / Slovenian language toggle across the entire site
 

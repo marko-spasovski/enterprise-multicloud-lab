@@ -89,7 +89,7 @@ export const UI_TEXT = {
     // RoadmapChecklist
     overallProgress: 'Overall Curriculum Progress',
     overallProgressSub:
-      'Layer 0, Layer 1 & Layer 2 completed (AD/DNS/DHCP Failover, PKI/LDAPS :636, DFS/ABE/FSRM/VSS, WireGuard S2S, Azure RDP lockdown, lab-status & NetBox v4.7 IPAM live); ready for Layer 3 Linux on GCP.',
+      'Layer 0, Layer 1 & Layer 2 completed; Layer 3 ~40% in progress on GCP (lnx01 Ubuntu 26.04 complete with AD join, Vaultwarden & SFTP Chroot; rhel01 RHEL 10.3 AD-joined & CA-trusted).',
     coreFundamentals: 'Core Interview Fundamentals (★)',
     coreFundamentalsSub:
       '75 highest-priority production & interview fundamentals tracked independently from stretch topics.',
@@ -209,7 +209,7 @@ export const UI_TEXT = {
     // RoadmapChecklist
     overallProgress: 'Skupni napredek učnega načrta',
     overallProgressSub:
-      'Plast 0, Plast 1 in Plast 2 so zaključene (AD/DNS/DHCP Failover, PKI/LDAPS :636, DFS/ABE/FSRM/VSS, WireGuard S2S, zaklep Azure RDP, lab-status in NetBox v4.7 IPAM); pripravljeni na Plast 3 Linux v GCP.',
+      'Plast 0, Plast 1 in Plast 2 so zaključene; Plast 3 je ~40 % dokončana v GCP (lnx01 Ubuntu 26.04 zaključen z AD join, Vaultwarden in SFTP Chroot; rhel01 RHEL 10.3 v AD in z zaupanjem CA).',
     coreFundamentals: 'Ključni temelji za razgovore (★)',
     coreFundamentalsSub:
       '75 najpomembnejših produkcijskih in intervjujskih tem, spremljanih ločeno od dodatnih tem.',
