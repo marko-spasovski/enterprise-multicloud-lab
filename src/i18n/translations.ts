@@ -89,7 +89,7 @@ export const UI_TEXT = {
     // RoadmapChecklist
     overallProgress: 'Overall Curriculum Progress',
     overallProgressSub:
-      'Layer 0, Layer 1 & Layer 2 completed; Layer 3 ~55% complete on GCP (lnx01 Ubuntu 26.04 & rhel01 RHEL 10.3 complete & snapshotted with AD join, CA trust, Vaultwarden, SFTP Chroot, LVM+XFS online extend, Cockpit, HAProxy & SELinux Enforcing).',
+      'Layer 0, Layer 1 & Layer 2 completed; Layer 3 ~75% complete on GCP (lnx01 Ubuntu 26.04, rhel01 RHEL 10.3 & mail01 Ubuntu 26.04 complete & snapshotted with AD join, ca01 TLS, Vaultwarden, SFTP Chroot, LVM+XFS, Cockpit, HAProxy, SELinux Enforcing, Postfix 3.10 + Dovecot 2.4 LDAPS & Roundcube).',
     coreFundamentals: 'Core Interview Fundamentals (★)',
     coreFundamentalsSub:
       '75 highest-priority production & interview fundamentals tracked independently from stretch topics.',
@@ -209,7 +209,7 @@ export const UI_TEXT = {
     // RoadmapChecklist
     overallProgress: 'Skupni napredek učnega načrta',
     overallProgressSub:
-      'Plast 0, Plast 1 in Plast 2 so zaključene; Plast 3 je ~55 % dokončana v GCP (lnx01 Ubuntu 26.04 in rhel01 RHEL 10.3 zaključena z AD join, CA, Vaultwarden, SFTP Chroot, LVM+XFS, Cockpit, HAProxy in SELinux Enforcing).',
+      'Plast 0, Plast 1 in Plast 2 so zaključene; Plast 3 je ~75 % dokončana v GCP (lnx01 Ubuntu 26.04, rhel01 RHEL 10.3 in mail01 Ubuntu 26.04 zaključeni z AD join, ca01 TLS, Vaultwarden, SFTP Chroot, LVM+XFS, Cockpit, HAProxy, SELinux Enforcing, Postfix 3.10 + Dovecot 2.4 LDAPS in Roundcube).',
     coreFundamentals: 'Ključni temelji za razgovore (★)',
     coreFundamentalsSub:
       '75 najpomembnejših produkcijskih in intervjujskih tem, spremljanih ločeno od dodatnih tem.',

@@ -282,9 +282,9 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Ubuntu path-based Mandatory Access Control equivalent to SELinux.',
   },
   {
-    id: 50, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: true, completedRef: 'Day 14',
+    id: 50, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: true, completedRef: 'Day 14–15',
     title: 'Host Firewalls (nftables, firewalld, ufw)',
-    detail: 'Configured persistent firewalld service/port rules on rhel01 (cockpit, 8080/tcp, 8404/tcp) for defense-in-depth inside VLAN 20.',
+    detail: 'Configured persistent firewalld rules on rhel01 (cockpit, 8080/tcp, 8404/tcp) and ufw default-deny incoming rules on mail01 (22, 25, 587, 993, 80, 443/tcp) for defense-in-depth inside VLAN 20.',
   },
   {
     id: 51, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: true, completedRef: 'Day 13',
@@ -292,9 +292,9 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Deployed hardened Match Group sftpusers chroot jail (/srv/sftp/vendor01) with ForceCommand internal-sftp and forwarding disabled on lnx01.',
   },
   {
-    id: 52, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: true, completedRef: 'Day 13–14',
+    id: 52, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: true, completedRef: 'Day 13–15',
     title: 'SSSD, realmd / adcli, PAM & NSS',
-    detail: 'Joined lnx01 (Ubuntu 26.04) & rhel01 (RHEL 10.3) to corp.slolearn.com via Samba backend, restricted SSH + sudo to Linux-SSH-Admins, and verified AD logins over WireGuard.',
+    detail: 'Joined lnx01, rhel01 & mail01 to corp.slolearn.com via Samba backend, restricted SSH + sudo to Linux-SSH-Admins, and verified AD logins over WireGuard.',
   },
   {
     id: 53, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: false,
@@ -327,9 +327,9 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Deployed HAProxy 3.0.5 on rhel01 (:8080 frontend → lnx01 Vaultwarden with HTTP health checks + :8404/stats live dashboard, L7OK/200 in 1ms).',
   },
   {
-    id: 59, layer: 'Layer 3', section: 'Reverse Proxy, WAF, Mail & Vault', core: false, completed: false,
+    id: 59, layer: 'Layer 3', section: 'Reverse Proxy, WAF, Mail & Vault', core: false, completed: true, completedRef: 'Day 15',
     title: 'Postfix (25/587), Dovecot (993, LMTP) & Roundcube',
-    detail: 'Internal corporate mail on mail01 authenticating against dc01 LDAPS + SPF/DKIM/DMARC.',
+    detail: 'Deployed mail01 (Ubuntu 26.04) with ca01 Multi-SAN TLS, Postfix 3.10 (:25/:587 STARTTLS+SASL), Dovecot 2.4 (:993 IMAPS+LMTP) authenticating against dc01/dc02 LDAPS :636, and Roundcube HTTPS (verified two-user AD mail).',
   },
   {
     id: 60, layer: 'Layer 3', section: 'Reverse Proxy, WAF, Mail & Vault', core: true, completed: true, completedRef: 'Day 13',

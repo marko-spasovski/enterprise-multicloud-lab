@@ -18,6 +18,35 @@ export interface TroubleshootingCase {
 
 export const TROUBLESHOOTING_CASES: TroubleshootingCase[] = [
   {
+    id: 'mail01-adcs-0x80094800-dovecot24-and-php85-roundcube',
+    day: 15,
+    daySlug: 'day-15',
+    date: '2026-12-28',
+    cloud: 'GCP',
+    severity: 'High',
+    category: 'Active Directory',
+    title: 'AD CS 0x80094800 (CA01$ Missing Read), Dovecot 2.4 Maildir UID 770 & Ubuntu 26.04 PHP 8.5 Roundcube array_first() Collision',
+    symptom:
+      '(1) Submitting mail01.csr to ca01 with CorpWebServerSAN failed with 0x80094800 (CERTSRV_E_UNSUPPORTED_CERT_TYPE) even though the template was published in certsrv.msc. (2) Authenticated swaks SMTP :587 queued mail cleanly, yet Dovecot LMTP deferred delivery with Permission denied on /var/mail/vhosts/corp.slolearn.com. (3) Roundcube Webmail returned HTTP 500 with PHP Fatal error: Cannot redeclare function array_first() in bootstrap.php:308.',
+    rootCause:
+      '(1) Authenticated Users had been removed from CorpWebServerSAN\'s Security tab, stripping Read permission from ca01\'s own computer account (CORP\\CA01$) so the CA could not read the template from AD. (2) chown -R 770 was accidentally run instead of chmod -R 770, setting directory owner to numeric UID 770 instead of vmail (5000). (3) Ubuntu 26.04 ships PHP 8.5, which added a native array_first() function colliding with Roundcube\'s unguarded helper.',
+    resolution:
+      'Granted Authenticated Users Read-only (no Write/Enroll) on CorpWebServerSAN + restarted CertSvc to issue mail01.crt immediately; fixed /var/mail/vhosts ownership (chown -R vmail:vmail + chmod -R 770) and flushed the queue with postqueue -f; wrapped array_first() in bootstrap.php with if (!function_exists(\'array_first\')) and verified with php -l—unlocking end-to-end two-user corporate webmail.',
+    takeaway:
+      'Never strip Authenticated Users → Read from AD CS templates (the CA computer account needs Read to evaluate templates); always inspect journalctl/apache2 error logs first so permissions and PHP version regressions are fixed cleanly in seconds.',
+    diagnosticSnippet: `# 1. Issue Multi-SAN cert after restoring Authenticated Users -> Read on CorpWebServerSAN:
+certreq -submit -attrib "CertificateTemplate:CorpWebServerSAN" -config "ca01.corp.slolearn.com\\Corp-Slolearn-CA" C:\\temp\\mail01.csr C:\\temp\\mail01.crt
+
+# 2. Fix vmail Maildir ownership & flush Postfix deferred queue:
+sudo chown -R vmail:vmail /var/mail/vhosts && sudo chmod -R 770 /var/mail/vhosts
+sudo postqueue -f
+
+# 3. Verify Roundcube PHP 8.5 patch syntax:
+php -l /usr/share/roundcube/program/lib/Roundcube/bootstrap.php`,
+    snippetLang: 'bash',
+    tags: ['AD CS 0x80094800', 'Postfix 3.10', 'Dovecot 2.4', 'LDAPS', 'Roundcube', 'PHP 8.5'],
+  },
+  {
     id: 'rhel01-empty-sudoers-and-selinux-haproxy-8404',
     day: 14,
     daySlug: 'day-14',
