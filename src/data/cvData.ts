@@ -156,7 +156,7 @@ export const ACTIVE_PROJECT = {
   id: 'enterprise-multicloud-lab',
   title: 'Enterprise Multi-Cloud Lab (corp.slolearn.com)',
   subtitle: 'Active Hands-On Build · GCP + Azure + AWS · Manually Built & Publicly Documented',
-  badge: 'Active Build · Day 13 / Layer 3 Linux Core (lnx01 & rhel01)',
+  badge: 'Active Build · Day 14 / Layer 3 Linux Core (lnx01 & rhel01 Complete)',
   summary:
     'A production-style corporate infrastructure environment spanning GCP, Azure, and AWS — built manually from bare hypervisors and 802.1Q VLANs through Default-Deny OPNsense firewalls, encrypted Inter-Cloud WireGuard S2S Mesh, dual-DC Active Directory, Internal PKI (AD CS + LDAPS :636), DFS/ABE/FSRM File Server, and domain-joined client01.',
   bullets: [

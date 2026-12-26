@@ -44,15 +44,15 @@ export const LAB_META = {
   domain: 'corp.slolearn.com',
   siteUrl: 'https://markospasovski.slolearn.com',
   githubUrl: 'https://github.com/marko-spasovski/enterprise-multicloud-lab',
-  currentDay: 13,
+  currentDay: 14,
   currentLayer: 'Layer 3 · Linux Core',
-  statusBadge: 'Active Build · Day 13 / Layer 3 (lnx01 & rhel01 AD-Joined)',
-  lastUpdated: '2026-12-26',
+  statusBadge: 'Active Build · Day 14 / Layer 3 (lnx01 & rhel01 Complete)',
+  lastUpdated: '2026-12-27',
   planVersion: 'v2.0',
   totals: {
     clouds: 3,
     plannedVms: 17,
-    deployedVms: 7, // fw01, fw02, dc01, dc02, ca01, fs01, client01 (plus 3 cloud hypervisor hosts)
+    deployedVms: 9, // fw01, lnx01, rhel01, fw02, dc01, dc02, ca01, fs01, client01 (plus 3 cloud hypervisor hosts)
     vcpus: 20,
     ramGb: 96,
     vlans: 5,
@@ -77,7 +77,7 @@ export const CLOUD_NODES: CloudHost[] = [
     ramMaxGb: 32,
     accentColor: 'orange',
     assignedLayers: 'Layer 1 (HQ Firewall), Layer 3 (Core Linux & DMZ), Layer 4 (Monitoring)',
-    costNote: 'Active Layer 3 build host (fw01, lnx01 snapshotted, rhel01 AD-joined & CA-trusted); stopped immediately after each session.',
+    costNote: 'Active Layer 3 build host (fw01, lnx01 & rhel01 complete & snapshotted); stopped immediately after each session.',
     vlans: [
       {
         id: 'VLAN 20',
@@ -134,8 +134,8 @@ export const CLOUD_NODES: CloudHost[] = [
         ip: '10.10.20.11/26',
         os: 'RHEL 10.3',
         resources: '2c · 4 GB · 20+5 GB',
-        role: 'AD-joined, SELinux Enforcing, CA-trusted; LVM+XFS, HAProxy & Cockpit next',
-        status: 'In Progress',
+        role: 'AD-joined, SELinux Enforcing, CA-trusted, LVM+XFS online extend, HAProxy & Cockpit :9090',
+        status: 'Done',
       },
       {
         name: 'mail01',
@@ -480,15 +480,14 @@ export const LAYER_TRACKER: LayerProgress[] = [
     title: 'Linux Templates, AD Join, Hardening & Core Services',
     status: 'In Progress',
     hosts: 'GCP proxmox-cluster-1 · lnx01, rhel01, mail01, proxy01',
-    progressPct: 40,
-    summary: 'Ubuntu 26.04 LTS & RHEL 10.3 servers joined to AD via realmd/sssd (Samba backend), SELinux Enforcing, LVM+XFS online extend, Vaultwarden, Hardened SFTP Chroot, Nginx DMZ + ModSecurity WAF + AD auth_request, and Postfix/Dovecot.',
+    progressPct: 55,
+    summary: 'Ubuntu 26.04 LTS & RHEL 10.3 servers joined to AD via realmd/sssd (Samba backend), SELinux Enforcing, LVM+XFS online extend, Cockpit :9090, HAProxy, Vaultwarden, Hardened SFTP Chroot, Nginx DMZ + ModSecurity WAF + AD auth_request, and Postfix/Dovecot.',
     completedHighlights: [
       'Staged Ubuntu 26.04 LTS & RHEL 10.3 Boot ISOs on GCP Proxmox; added fw01 + fw02 cross-cloud VLAN 20 → Azure AD/CA rules',
       'lnx01 (Ubuntu 26.04) complete & snapshotted: live LVM extend (18 GB), AD-joined (Windows Server 2025 Samba backend + CNF conflict cleanup), Linux-SSH-Admins RBAC, Corp-Slolearn-CA trust via AD LDAP, Vaultwarden (Docker) & Hardened SFTP Chroot',
-      'rhel01 (RHEL 10.3, --cpu host, SELinux Enforcing) installed, AD-joined, CA-trusted (0 ok) & snapshotted with 2nd 5 GB disk staged',
+      'rhel01 (RHEL 10.3, --cpu host, SELinux Enforcing) complete & snapshotted (rhel01-ready): AD-joined + sudoers fixed, CA-trusted (0 ok), 2nd disk LVM+XFS UUID mount & live online extend (3G → 5G), Cockpit (:9090), HAProxy (:8080 + :8404/stats) & SELinux Enforcing port-bind break-test solved cleanly with ausearch + semanage',
     ],
     nextMilestones: [
-      'Finish rhel01: 2nd disk LVM+XFS live extend, Cockpit (:9090), HAProxy & SELinux break-test',
       'Deploy mail01 (Postfix/Dovecot/Roundcube) & proxy01 (VLAN 50 DMZ Nginx + ca01 TLS + ModSecurity WAF + LDAPS gate)',
       'Update NetBox v4.7 VM statuses from Planned → Active',
     ],
@@ -700,10 +699,10 @@ export interface VmInventoryRow {
 
 export const VM_INVENTORY: VmInventoryRow[] = [
   { vm: 'fw01', cloud: 'GCP', vlan: 'Trunk', ip: '.255.2 / .20.1 / .50.1', os: 'OPNsense 26.7 ZFS', vcpu: 2, ramGb: 3, disk: '16 GB', services: 'HQ Firewall, NAT, WireGuard Hub (10.99.0.1), Suricata IDS/IPS', status: 'Done' },
-  { vm: 'proxy01', cloud: 'GCP', vlan: '50', ip: '10.10.50.10/24', os: 'RHEL 9/10', vcpu: 2, ramGb: 2, disk: '16 GB', services: 'Nginx TLS (ca01), ModSecurity WAF, AD auth_request, SELinux Enforcing', status: 'Planned' },
-  { vm: 'lnx01', cloud: 'GCP', vlan: '20', ip: '10.10.20.10/26', os: 'Ubuntu 24.04 (LVM)', vcpu: 2, ramGb: 4, disk: '20 GB', services: 'AD-joined, Prometheus, Grafana, Alertmanager, Vaultwarden (Docker), SFTP Chroot', status: 'Planned' },
-  { vm: 'rhel01', cloud: 'GCP', vlan: '20', ip: '10.10.20.11/26', os: 'RHEL 9/10', vcpu: 2, ramGb: 4, disk: '20+5 GB', services: 'AD-joined, SELinux Enforcing, LVM+XFS online extend, HAProxy, Cockpit :9090', status: 'Planned' },
-  { vm: 'mail01', cloud: 'GCP', vlan: '20', ip: '10.10.20.12/26', os: 'Ubuntu 24.04', vcpu: 2, ramGb: 2, disk: '16 GB', services: 'Postfix (25/587), Dovecot (993), Roundcube, AD LDAPS auth', status: 'Planned' },
+  { vm: 'proxy01', cloud: 'GCP', vlan: '50', ip: '10.10.50.10/24', os: 'RHEL 10.3', vcpu: 2, ramGb: 2, disk: '16 GB', services: 'Nginx TLS (ca01), ModSecurity WAF, AD auth_request, SELinux Enforcing', status: 'Planned' },
+  { vm: 'lnx01', cloud: 'GCP', vlan: '20', ip: '10.10.20.10/26', os: 'Ubuntu 26.04 (LVM)', vcpu: 2, ramGb: 4, disk: '20 GB', services: 'AD-joined, Vaultwarden (Docker), SFTP Chroot, future Prometheus/Grafana/Alertmanager', status: 'Done' },
+  { vm: 'rhel01', cloud: 'GCP', vlan: '20', ip: '10.10.20.11/26', os: 'RHEL 10.3', vcpu: 2, ramGb: 4, disk: '20+5 GB', services: 'AD-joined, SELinux Enforcing, LVM+XFS online extend, HAProxy, Cockpit :9090', status: 'Done' },
+  { vm: 'mail01', cloud: 'GCP', vlan: '20', ip: '10.10.20.12/26', os: 'Ubuntu 26.04', vcpu: 2, ramGb: 2, disk: '16 GB', services: 'Postfix (25/587), Dovecot (993), Roundcube, AD LDAPS auth', status: 'Planned' },
   { vm: 'fw02', cloud: 'Azure', vlan: 'Trunk', ip: '.253.2 / .10.1 / .20.65 / .30.1', os: 'OPNsense 26.7 ZFS', vcpu: 2, ramGb: 3, disk: '16 GB', services: 'Azure Branch Firewall, WireGuard Peer (10.99.0.3), DHCP Relay → dc01', status: 'Done' },
   { vm: 'dc01', cloud: 'Azure', vlan: '10', ip: '10.10.10.10/24', os: 'Win 2025 GUI', vcpu: 2, ramGb: 3, disk: '32 GB', services: 'Primary AD DS, DNS :53, Reverse Zones, DHCP, Kerberos :88, LDAPS :636, GPO', status: 'Done' },
   { vm: 'dc02', cloud: 'Azure', vlan: '10', ip: '10.10.10.11/24', os: 'Win 2025 Core', vcpu: 2, ramGb: 2, disk: '32 GB', services: 'Secondary AD DS, DNS Replication, 50/50 DHCP Failover, FSMO Standby', status: 'Done' },

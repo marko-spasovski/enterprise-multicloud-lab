@@ -18,6 +18,36 @@ export interface TroubleshootingCase {
 
 export const TROUBLESHOOTING_CASES: TroubleshootingCase[] = [
   {
+    id: 'rhel01-empty-sudoers-and-selinux-haproxy-8404',
+    day: 14,
+    daySlug: 'day-14',
+    date: '2026-12-27',
+    cloud: 'GCP',
+    severity: 'High',
+    category: 'Firewall / Security',
+    title: 'RHEL 10.3 Empty AD sudoers Drop-In & SELinux Enforcing Blocking HAProxy Port 8404 (unreserved_port_t vs. 8080 http_cache_port_t)',
+    symptom:
+      '(1) SSH login to rhel01 as AD user marko@corp.slolearn.com succeeded and `id` listed linux-ssh-admins@corp.slolearn.com, yet `sudo` rejected the user as "not in the sudoers file". (2) After configuring HAProxy 3.0.5 with a valid config and opening 8080/tcp & 8404/tcp in firewalld, `systemctl start haproxy` failed with "cannot bind socket (Permission denied) for [0.0.0.0:8404]".',
+    rootCause:
+      '(1) /etc/sudoers.d/linux-ssh-admins was 0 bytes (empty) with read-only 440 permissions from a Day 13 paste glitch. (2) SELinux in Enforcing mode blocked haproxy_t from binding TCP 8404 (denied { name_bind }): in RHEL policy, 8080 is pre-labeled http_cache_port_t (allowed for haproxy_t, NOT http_port_t), whereas 8404 falls under generic unreserved_port_t.',
+    resolution:
+      'Used break-glass `su - sysadmin` to `chmod +w`, write `%linux-ssh-admins@corp.slolearn.com ALL=(ALL:ALL) ALL`, restore `chmod 440`, and validate via `visudo -c`. For HAProxy, inspected the AVC denial with `ausearch -m avc -ts recent` and permanently labeled TCP 8404 with `semanage port -a -t http_port_t -p tcp 8404`—bringing HAProxy UP (L7OK/200 in 1ms) while keeping SELinux strictly Enforcing.',
+    takeaway:
+      'Never disable SELinux (`setenforce 0`) when a service fails to bind a non-standard port—read the AVC denial with `ausearch -m avc -ts recent` and apply the exact port context with `semanage port`. Always verify sudoers drop-ins are non-empty, mode 440, and pass `visudo -c`.',
+    diagnosticSnippet: `# 1. Fix empty read-only AD sudoers drop-in via break-glass sysadmin:
+sudo chmod +w /etc/sudoers.d/linux-ssh-admins
+# Write: %linux-ssh-admins@corp.slolearn.com ALL=(ALL:ALL) ALL
+sudo chmod 440 /etc/sudoers.d/linux-ssh-admins && sudo visudo -c
+
+# 2. Catch SELinux blocking HAProxy on port 8404 & fix cleanly (SELinux stays Enforcing!):
+sudo ausearch -m avc -ts recent
+# avc: denied { name_bind } comm="haproxy" src=8404 scontext=...:haproxy_t tcontext=...:unreserved_port_t
+sudo semanage port -a -t http_port_t -p tcp 8404
+sudo systemctl start haproxy && getenforce   # Enforcing`,
+    snippetLang: 'bash',
+    tags: ['SELinux Enforcing', 'semanage', 'ausearch', 'HAProxy', 'sudoers', 'RHEL 10.3'],
+  },
+  {
     id: 'proxmox-asymmetric-routing-and-privsep-rbac',
     day: 12,
     daySlug: 'day-12',

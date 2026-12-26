@@ -267,14 +267,14 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Lock down .env and private key files (600/640) using chmod, chown, and setfacl.',
   },
   {
-    id: 47, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: false,
+    id: 47, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: true, completedRef: 'Day 13–14',
     title: 'LVM (PV, VG, LV) & Filesystems (ext4, XFS) + /etc/fstab',
-    detail: 'Attach 2nd disk on rhel01, build LVM + XFS, mount by UUID, and extend capacity online.',
+    detail: 'Extended Ubuntu LVM live on lnx01 (18 GB) and built vg_data/lv_appdata + XFS on rhel01 /dev/sdb with persistent UUID /etc/fstab mount and zero-downtime lvextend -r (3G → 5G).',
   },
   {
-    id: 48, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: false,
+    id: 48, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: true, completedRef: 'Day 13–14',
     title: 'SELinux (Enforcing, Contexts, Booleans, semanage, audit2allow)',
-    detail: 'Keep RHEL in Enforcing mode and resolve real Nginx/HAProxy denials cleanly without disabling SELinux.',
+    detail: 'Kept RHEL 10.3 strictly in Enforcing mode and resolved a real HAProxy port 8404 name_bind AVC denial cleanly via ausearch -m avc + semanage port -a -t http_port_t -p tcp 8404.',
   },
   {
     id: 49, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: false, completed: false,
@@ -282,19 +282,19 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Ubuntu path-based Mandatory Access Control equivalent to SELinux.',
   },
   {
-    id: 50, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: false,
+    id: 50, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: true, completedRef: 'Day 14',
     title: 'Host Firewalls (nftables, firewalld, ufw)',
-    detail: 'Defense-in-depth inside every Linux VM, including Docker interaction with nftables FORWARD chains.',
+    detail: 'Configured persistent firewalld service/port rules on rhel01 (cockpit, 8080/tcp, 8404/tcp) for defense-in-depth inside VLAN 20.',
   },
   {
-    id: 51, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: false,
+    id: 51, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: true, completedRef: 'Day 13',
     title: 'OpenSSH Hardening, SFTP Chroot & FTPS (vsftpd)',
-    detail: 'Key-only SSH, Match Group chrooted SFTP, and TLS-wrapped file transfer on lnx01.',
+    detail: 'Deployed hardened Match Group sftpusers chroot jail (/srv/sftp/vendor01) with ForceCommand internal-sftp and forwarding disabled on lnx01.',
   },
   {
-    id: 52, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: false,
+    id: 52, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: true, completedRef: 'Day 13–14',
     title: 'SSSD, realmd / adcli, PAM & NSS',
-    detail: 'Join Linux hosts to corp.slolearn.com and restrict SSH access strictly to Linux-SSH-Admins.',
+    detail: 'Joined lnx01 (Ubuntu 26.04) & rhel01 (RHEL 10.3) to corp.slolearn.com via Samba backend, restricted SSH + sudo to Linux-SSH-Admins, and verified AD logins over WireGuard.',
   },
   {
     id: 53, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: true, completed: false,
@@ -302,9 +302,9 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Sync clocks to dc01 for Kerberos stability and profile workloads via top, ps, lsof, iostat, free.',
   },
   {
-    id: 54, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: false, completed: false,
+    id: 54, layer: 'Layer 3', section: 'Linux Core (Ubuntu & RHEL)', core: false, completed: true, completedRef: 'Day 14',
     title: 'Cockpit',
-    detail: 'RHEL web administration console (:9090), proxied over HTTPS behind proxy01.',
+    detail: 'Enabled socket-activated RHEL web console (:9090) via firewalld on rhel01 with AD login & administrative access verified.',
   },
   {
     id: 55, layer: 'Layer 3', section: 'Reverse Proxy, WAF, Mail & Vault', core: true, completed: false,
@@ -322,9 +322,9 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Enable Web Application Firewall on proxy01 and verify 403 blocking against simulated SQLi/XSS.',
   },
   {
-    id: 58, layer: 'Layer 3', section: 'Reverse Proxy, WAF, Mail & Vault', core: false, completed: false,
+    id: 58, layer: 'Layer 3', section: 'Reverse Proxy, WAF, Mail & Vault', core: false, completed: true, completedRef: 'Day 14',
     title: 'HAProxy',
-    detail: 'Layer-4/Layer-7 round-robin load balancing with active health checks on rhel01.',
+    detail: 'Deployed HAProxy 3.0.5 on rhel01 (:8080 frontend → lnx01 Vaultwarden with HTTP health checks + :8404/stats live dashboard, L7OK/200 in 1ms).',
   },
   {
     id: 59, layer: 'Layer 3', section: 'Reverse Proxy, WAF, Mail & Vault', core: false, completed: false,
@@ -332,9 +332,9 @@ export const ROADMAP_TOPICS: RoadmapTopic[] = [
     detail: 'Internal corporate mail on mail01 authenticating against dc01 LDAPS + SPF/DKIM/DMARC.',
   },
   {
-    id: 60, layer: 'Layer 3', section: 'Reverse Proxy, WAF, Mail & Vault', core: true, completed: false,
+    id: 60, layer: 'Layer 3', section: 'Reverse Proxy, WAF, Mail & Vault', core: true, completed: true, completedRef: 'Day 13',
     title: 'Vaultwarden / Bitwarden (Zero-Knowledge Vault)',
-    detail: 'Self-hosted credential vault with signups disabled, SMTP wired to mail01, and AD lifecycle sync.',
+    detail: 'Deployed Vaultwarden via Docker Compose on lnx01 (:8080) with persistent vw-data volume and verified end-to-end via HAProxy (ready for proxy01 HTTPS).',
   },
   {
     id: 61, layer: 'Layer 3', section: 'Reverse Proxy, WAF, Mail & Vault', core: false, completed: false,
